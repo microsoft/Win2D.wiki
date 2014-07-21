@@ -4,7 +4,6 @@ in an early, incomplete state is to get feedback on the design and functionality
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/WindowsCanvas/issues) using the "backlog suggestion" label.
 
 1. Add a test application; "everything" app
-1. Add a test application; "everything" app
 1. Make sure we can build without Phone tools installed, using VS Express SKU, etc.
 1. Developers can set state on a drawing session (transform etc.)
 1. Consistent coordinate system between XAML and Canvas APIs (DIPs, pixels, rotation, high DPI)
