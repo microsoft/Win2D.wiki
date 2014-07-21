@@ -1,68 +1,69 @@
-Windows Canvas is a work in progress and is evolving rapidly. The goal of releasing this code 
+Canvas is a work in progress and is evolving rapidly. The goal of releasing this code 
 in an early, incomplete state is to get feedback on the design and functionality. To help you understand where we are heading, this backlog lists all the work we plan to do and the order in which we plan to do it. Things near the top of the list are well understood and will happen in the next sprint or two (we are using 2-week coding sprints), while things further down won't show up until later in the year and are more likely to move around or change as our understanding of them evolves.
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/WindowsCanvas/issues) using the "backlog suggestion" label.
 
-* Add a test application; "everything" app
-* Make sure we can build without Phone tools installed, using VS Express SKU, etc.
-* Developers can set state on a drawing session (transform etc.)
-* Consistent coordinate system between XAML and Canvas APIs (DIPs, pixels, rotation, high DPI)
-* Create reference documentation
-* Can draw to XAML swapchains
-* XAML animated canvas control (makes it easier to draw to XAML swapchains)
-* Animated canvas control Visual Studio template
-* Figure out debug layer / error reporting mechanism
-* Determine SAL annotation strategy and get all existing code inline with it
-* Drawing function convenience overloads (allow passing x,y instead of Point, Color instead of Brush, etc.)
-* Draw circle helper
-* Draw triangle helper
-* Easy way to load bitmaps
-* Image/Bitmap brushes
-* Linear and radial gradient brushes
-* Can draw onto a bitmap
-* Can draw to a command list
-* Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
-* Create a bitmap from WinRT projection of a DXGI surface
-* Easy way to save bitmaps
-* Read and write the pixels in a bitmap to/from the CPU
-* Can draw to a CoreWindow swapchain
-* Can draw to a virtual surface image source
-* XAML virtual canvas control
-* ICoreWindow VS template for app developers
-* Geometry primitives (rectangle, ellipse, etc.)
-* Path geometry
-* Geometry operations (union, intersect etc.)
-* Geometry realization
-* Mesh geometry
-* Layers
-* Axis aligned clip
-* Text layout
-* I can measure the extents of some text
-* Reconcile the various text direction / flow options between XAML and DWrite
-* Simple custom font loading
-* Publish Windows Canvas binaries, so developers won't have to compile the source themselves
-* Generate IDL files from merged winmd that we can ship with our other published headers
-* Easily apply image effects (blur, color filters, etc.) to graphics and media
-* Consume built-in imaging effects
-* Create custom imaging effects
-* Matrix5x4 type (used for imaging color transforms)
-* Make Windows Canvas available in a default Visual Studio install File/New
-* Review code snippets and fill any holes
-* Create samples
-* Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
-* Inking
-* High performance 2D sprites
-* Rationalize WIC projections in WinRT
-* All DWrite functionality is available in WinRT
-* Get the contours of glyphs
-* Easy way to save and restore state
-* Push/pop scoped transforms
-* Drawing offset and scaling factor is available to native code that needs to understand how things are translated
-* Make sure our fast path drawing methods are as fast as possible
-* Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
-* Projected exception for lost device
-* Geometry tessellate
-* Extracting the contents of a geometry
-* Extracting the contents of a command list
-* Printing
-* Stereoscopic rendering
+1. Add a test application; "everything" app
+1. Add a test application; "everything" app
+1. Make sure we can build without Phone tools installed, using VS Express SKU, etc.
+1. Developers can set state on a drawing session (transform etc.)
+1. Consistent coordinate system between XAML and Canvas APIs (DIPs, pixels, rotation, high DPI)
+1. Create reference documentation
+1. Can draw to XAML swapchains
+1. XAML animated canvas control (makes it easier to draw to XAML swapchains)
+1. Animated canvas control Visual Studio template
+1. Figure out debug layer / error reporting mechanism
+1. Drawing function convenience overloads (allow passing x,y instead of Point, Color instead of Brush, etc.)
+1. Draw circle helper
+1. Draw triangle helper
+1. Easy way to load bitmaps
+1. Image/Bitmap brushes
+1. Linear and radial gradient brushes
+1. Can draw onto a bitmap
+1. Can draw to a command list
+1. Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
+1. Create a bitmap from WinRT projection of a DXGI surface
+1. Easy way to save bitmaps
+1. Read and write the pixels in a bitmap to/from the CPU
+1. Can draw to a CoreWindow swapchain
+1. Can draw to a virtual surface image source
+1. XAML virtual canvas control
+1. ICoreWindow VS template for app developers
+1. Geometry primitives (rectangle, ellipse, etc.)
+1. Path geometry
+1. Geometry operations (union, intersect etc.)
+1. Geometry realization
+1. Mesh geometry
+1. Layers
+1. Axis aligned clip
+1. Text layout
+1. I can measure the extents of some text
+1. Reconcile the various text direction / flow options between XAML and DWrite
+1. Simple custom font loading
+1. Determine SAL annotation strategy and get all existing code inline with it
+1. Publish Windows Canvas binaries, so developers won't have to compile the source themselves
+1. Generate IDL files from merged winmd that we can ship with our other published headers
+1. Easily apply image effects (blur, color filters, etc.) to graphics and media
+1. Consume built-in imaging effects
+1. Create custom imaging effects
+1. Matrix5x4 type (used for imaging color transforms)
+1. Make Windows Canvas available in a default Visual Studio install File/New
+1. Review code snippets and fill any holes
+1. Create samples
+1. Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
+1. Inking
+1. High performance 2D sprites
+1. Rationalize WIC projections in WinRT
+1. All DWrite functionality is available in WinRT
+1. Get the contours of glyphs
+1. Easy way to save and restore state
+1. Push/pop scoped transforms
+1. Drawing offset and scaling factor is available to native code that needs to understand how things are translated
+1. Make sure our fast path drawing methods are as fast as possible
+1. Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
+1. Projected exception for lost device
+1. Geometry tessellate
+1. Extracting the contents of a geometry
+1. Extracting the contents of a command list
+1. Printing
+1. Stereoscopic rendering
