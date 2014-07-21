@@ -11,4 +11,4 @@ Windows Canvas is an incomplete work in progress and is evolving rapidly. The ma
 * Vector and matrix math library
 * Interop to and from underlying native types (mix & match Canvas with native D2D)
 
-Check out the [product backlog](backlog) to see what we plan to work on next.
+Check out the [product backlog](Backlog) to see what we plan to work on next.
