@@ -1,5 +1,5 @@
 Canvas is a work in progress and is evolving rapidly. The goal of releasing this code 
-in an early, incomplete state is to get feedback on the design and functionality. To help you understand where we are heading, this backlog lists all the work we plan to do and the order in which we plan to do it. Things near the top of the list are well understood and will happen in the next sprint or two (we are using 2-week coding sprints), while things further down won't show up until later in the year and are more likely to move around or change as our understanding of them evolves.
+in an early, incomplete state is to get feedback on the design and functionality. To help you understand where we are heading, this backlog lists all the work we plan to do and the order in which we plan to do it. Things near the top of the list are well understood and will happen in the next sprint or two, while items further down won't show up until later in the year and are more likely to move around or change as our understanding of them evolves.
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/WindowsCanvas/issues) using the "backlog suggestion" label.
 
