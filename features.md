@@ -1,4 +1,4 @@
-Windows Canvas is an incomplete work in progress and evolving rapidly. The main things we have implemented so far are:
+Windows Canvas is an incomplete work in progress and is evolving rapidly. The main things we have implemented so far are:
 
 * Device class
 * Base drawing functions (line, rect, ellipse)
