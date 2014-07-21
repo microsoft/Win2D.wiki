@@ -1,4 +1,4 @@
-Windows Canvas is an incomplete work in progress and is evolving rapidly. The main things we have implemented so far are:
+Windows Canvas is work in progress and is evolving rapidly. The main things we have implemented so far are:
 
 * Device class
 * Base drawing functions (line, rect, ellipse)
@@ -7,7 +7,7 @@ Windows Canvas is an incomplete work in progress and is evolving rapidly. The ma
 * Text strings
 * Draw to a surface image source (hosted inside XAML)
 * XAML canvas control for simple initialization
-* NuGet packages make it easy to consume Canvas from a new, blank, solution
+* NuGet packages that makes it easy to consume Canvas from a new, blank, solution
 * Vector and matrix math library
 * Interop to and from underlying native types (mix & match Canvas with native D2D)
 
