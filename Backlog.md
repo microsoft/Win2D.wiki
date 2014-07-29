@@ -3,15 +3,9 @@ in an early, incomplete state is to get feedback on the design and functionality
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/WindowsCanvas/issues/new) using the "backlog suggestion" label.
 
-1. Add a test application; "everything" app
-1. Make sure we can build without Phone tools installed, using VS Express SKU, etc.
 1. Developers can set state on a drawing session (transform etc.)
 1. Consistent coordinate system between XAML and Canvas APIs (DIPs, pixels, rotation, high DPI)
 1. Create reference documentation
-1. Can draw to XAML swapchains
-1. XAML animated canvas control (makes it easier to draw to XAML swapchains)
-1. Animated canvas control Visual Studio template
-1. Figure out debug layer / error reporting mechanism
 1. Drawing function convenience overloads (allow passing x,y instead of Point, Color instead of Brush, etc.)
 1. Draw circle helper
 1. Draw triangle helper
@@ -20,14 +14,9 @@ If you have feedback on the contents or ordering of this backlog, please create 
 1. Linear and radial gradient brushes
 1. Can draw onto a bitmap
 1. Can draw to a command list
-1. Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
-1. Create a bitmap from WinRT projection of a DXGI surface
 1. Easy way to save bitmaps
 1. Read and write the pixels in a bitmap to/from the CPU
-1. Can draw to a CoreWindow swapchain
-1. Can draw to a virtual surface image source
-1. XAML virtual canvas control
-1. ICoreWindow VS template for app developers
+1. Create a bitmap from WinRT projection of a DXGI surface
 1. Geometry primitives (rectangle, ellipse, etc.)
 1. Path geometry
 1. Geometry operations (union, intersect etc.)
@@ -38,11 +27,25 @@ If you have feedback on the contents or ordering of this backlog, please create 
 1. Text layout
 1. I can measure the extents of some text
 1. Reconcile the various text direction / flow options between XAML and DWrite
-1. Simple custom font loading
+1. CanvasControl is available in the Visual Studio toolbox
+1. Multiple CanvasControls should share a single CanvasDevice
+1. CanvasControl calls DXGIDevice::Trim on application suspending
+1. CanvasControl handles lost devices
+1. Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
+1. Can draw to XAML swapchains
+1. XAML animated canvas control (makes it easier to draw to XAML swapchains)
+1. Animated canvas control VS template for app developers
+1. Can draw to a CoreWindow swapchain
+1. ICoreWindow VS template for app developers
+1. Can draw to a virtual surface image source
+1. XAML virtual canvas control
 1. Determine SAL annotation strategy and get all existing code inline with it
+1. Figure out debug layer / error reporting mechanism
+1. Simple custom font loading
 1. Publish Windows Canvas binaries, so developers won't have to compile the source themselves
 1. Generate IDL files from merged winmd that we can ship with our other published headers
 1. Easily apply image effects (blur, color filters, etc.) to graphics and media
+1. Math C++ implementation optimized to use SIMD/DirectXMath
 1. Consume built-in imaging effects
 1. Create custom imaging effects
 1. Matrix5x4 type (used for imaging color transforms)
