@@ -3,7 +3,7 @@ in an early, incomplete state is to get feedback on the design and functionality
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/WindowsCanvas/issues/new) using the "backlog suggestion" label.
 
-#state
+###state
 1. Developers can set state on a drawing session (transform etc.)
 1. Consistent coordinate system between XAML and Canvas APIs (DIPs, pixels, rotation, high DPI)
 
