@@ -2,20 +2,25 @@ Canvas is a work in progress and is evolving rapidly. The goal of releasing this
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/WindowsCanvas/issues/new) using the "backlog suggestion" label.
 
-##### State management:
-* Developers can set state on a drawing session
-* Consistent coordinate system between XAML and our API  (DIPs, pixels, rotation, high DPI)
-
-##### Helper APIs:
+##### Current sprint (actively being worked on as you read this):
+* Need better names for the CanvasControl events
 * Drawing function convenience overloads (pass x,y instead of Point, Color instead of Brush)
+* Consistent coordinate system between XAML and our API  (DIPs, pixels, rotation, high DPI)
+* Developers can set state on a drawing session
+* Allow resources to be created from a drawing session
+* Allow CanvasImageSource to be created off of CanvasControl
 * Draw circle helper
-* Draw triangle helper
+* Write reference documentation for existing types
+* Publish reference documentation
+* Implement CanvasBitmap
 
-##### Documentation:
-* Define process for creating reference documentation and document types created so far
+##### Convenience helpers:
+* Draw triangle helper
 
 ##### Bitmaps:
 * Easy way to load bitmaps
+* Change IAsyncOperation<ICavasBitmap*> return type to IAsyncOperation<CavasBitmap*> in LoadAcync method in CanvaBitmap
+* Add functionality for LoadAsync method to accept URL
 * Image/Bitmap brushes
 * Linear and radial gradient brushes
 * Can draw onto a bitmap
@@ -42,6 +47,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * I can measure the extents of some text
 * Evaluate interop behavior of CanvasTextFormat once we have some more experience with using it
 * Reconcile the various text direction / flow options between XAML and DWrite
+* Simple custom font loading
 
 ##### CanvasControl improvements:
 * CanvasControl is available in the Visual Studio toolbox
@@ -54,7 +60,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Use batched surface image source where suitable (perf optimization)
 * CanvasImageSource - confusing behavior with multiple CreateDrawSession calls
 
-##### Support all the different kinds of swapchain:
+##### Different kinds of swapchain:
 * Can draw to a XAML swapchain
 * XAML animated canvas control
 * Animated canvas control VS template for app developers
@@ -63,10 +69,21 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Can draw to a virtual surface image source
 * XAML virtual canvas control
 
-##### Assorted boring engineering infrastructure:
-* Determine SAL annotation strategy and get all existing code inline with it
+##### Make debugging easier:
 * Figure out debug layer / error reporting mechanism
-* Simple custom font loading
+
+##### Performance:
+* Math C++ implementation optimized to use SIMD/DirectXMath
+* Make sure our fast path drawing methods are as fast as possible
+* Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
+
+##### Boring engineering infrastructure tasks:
+* Simplify or automate pattern for creating interoperable types
+* Interop - find some way to make it hard to accidentally call Make<Foo>(...) rather than fooManager->Create(...)
+* Determine SAL annotation strategy and get all existing code inline with it
+* Remove checked in PFX files
+* Automate the windows phone unit tests
+* Merge CsConsumer awesomeness into ExampleGallery, then retire CsConsumer and CppConsumer
 * Publish Windows Canvas binaries, so developers won't have to compile the source themselves
 * Generate IDL files from merged winmd that we can ship with our other published headers
 
@@ -76,8 +93,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Create custom imaging effects
 * Matrix5x4 type (used for imaging color transforms)
 
-##### Vaguely understood future stuff:
-* Math C++ implementation optimized to use SIMD/DirectXMath
+##### Future ambitions, currently only vaguely understood:
 * Available in a default VS install File/New
 * Review code snippets and fill any holes
 * Create samples
@@ -91,8 +107,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Push/pop scoped transforms
 * Consider making CanvasDrawingSession's constructor take a DrawingStateBlock
 * Drawing offset and scaling factor is available to native code that needs to understand how things are translated
-* Make sure our fast path drawing methods are as fast as possible
-* Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
 * Projected exception for lost device
 * Geometry tessellate
 * Extracting the contents of a geometry
