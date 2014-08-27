@@ -3,33 +3,29 @@ Canvas is a work in progress and is evolving rapidly. The goal of releasing this
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/WindowsCanvas/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Need better names for the CanvasControl events
+* WinRT vector/iterator implementation
+* Effects: finish initial gaussian blur implementation and push it to master
+* Effects: use code generation tool to add many more effect types
+* CanvasTextFormat naming: FontFamilyName -> FontFamily?
+* Consider whether we really need the CanvasRoundedRectangle and CanvasEllipse structs
+* Consider whether our API should use Vector2 in place of Point
 * Drawing function convenience overloads (pass x,y instead of Point, Color instead of Brush)
-* Consistent coordinate system between XAML and our API  (DIPs, pixels, rotation, high DPI)
-* Developers can set state on a drawing session
-* Allow resources to be created from a drawing session
-* Allow CanvasImageSource to be created off of CanvasControl
-* Draw circle helper
-* Write reference documentation for existing types
-* Publish reference documentation
-* Implement CanvasBitmap
-
-##### Convenience helpers:
-* Draw triangle helper
-
-##### Bitmaps:
-* Easy way to load bitmaps
-* Change IAsyncOperation<ICavasBitmap*> return type to IAsyncOperation<CavasBitmap*> in LoadAcync method in CanvaBitmap
-* Add functionality for LoadAsync method to accept URL
 * Image/Bitmap brushes
 * Linear and radial gradient brushes
 * Can draw onto a bitmap
 * Can draw to a command list
+
+##### Bitmaps:
+* WinRT IAsync implementation
+* Change IAsyncOperation<ICavasBitmap*> return type to IAsyncOperation<CavasBitmap*> in LoadAcync method in CanvaBitmap
+* Add functionality for LoadAsync method to accept URL
 * Easy way to save bitmaps
 * Read and write the pixels in a bitmap to/from the CPU
+* Review image/bitmap API for completeness
 * Create a bitmap from WinRT projection of a DXGI surface
 
 ##### Geometry:
+* Draw triangle helper
 * Geometry primitives (rectangle, ellipse, etc.)
 * Design for rationalizing different approaches to cacheable tessellation (geometry realization, mesh geometry, etc.)
 * Path geometry
@@ -41,6 +37,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Design for rationalizing layers and axis aligned clip
 * Layers
 * Axis aligned clip
+* Project interpolation modes and composite modes
 
 ##### Better text support:
 * I can draw a text layout
@@ -50,12 +47,15 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Simple custom font loading
 
 ##### CanvasControl improvements:
-* CanvasControl is available in the Visual Studio toolbox
 * Multiple CanvasControls should share a single CanvasDevice
 * CanvasControl should allow specific CanvasDevice to be selected by the user
 * CanvasControl calls DXGIDevice::Trim on application suspending
 * CanvasControl handles lost devices
+* Should CanvasControl expose a CanvasBackground setting?
+* How should CanvasControl display itself in the XAML designer?
+* CanvasControl is available in the Visual Studio toolbox
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
+* Discuss and implement CanvasDrawingSession resetting the transform to identity
 * Use unbatched surface image source
 * Use batched surface image source where suitable (perf optimization)
 * CanvasImageSource - confusing behavior with multiple CreateDrawSession calls
@@ -78,6 +78,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
 
 ##### Boring engineering infrastructure tasks:
+* Can we get rid of CanvasHardwareAcceleration.Unknown?
 * Simplify or automate pattern for creating interoperable types
 * Interop - find some way to make it hard to accidentally call Make<Foo>(...) rather than fooManager->Create(...)
 * Determine SAL annotation strategy and get all existing code inline with it
@@ -87,9 +88,8 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Publish Windows Canvas binaries, so developers won't have to compile the source themselves
 * Generate IDL files from merged winmd that we can ship with our other published headers
 
-##### Image effects:
-* Easily apply image effects (blur, color filters, etc.) to graphics and media
-* Consume built-in imaging effects
+##### Image effect loose ends:
+* Effects: hook up interop for imaging types (convert back and forth between WinRT and underlying D2D types)
 * Create custom imaging effects
 * Matrix5x4 type (used for imaging color transforms)
 
