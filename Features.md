@@ -1,4 +1,4 @@
-Windows Canvas is work in progress and is evolving rapidly. The main things we have implemented so far are:
+Win2D is work in progress and is evolving rapidly. The main things we have implemented so far are:
 
 * Device class
 * Basic drawing functions (line, rect, circle, etc.)
