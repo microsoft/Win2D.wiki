@@ -3,7 +3,6 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Effects: finish initial gaussian blur implementation and push it to master
 * Effects: use code generation tool to add many more effect types
 * Image/Bitmap brushes
 * Linear and radial gradient brushes
