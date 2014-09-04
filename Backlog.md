@@ -3,21 +3,14 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* WinRT IVector[T] collection implementation
 * Effects: finish initial gaussian blur implementation and push it to master
 * Effects: use code generation tool to add many more effect types
-* CanvasTextFormat naming: FontFamilyName -> FontFamily?
-* Consider whether we really need the CanvasRoundedRectangle and CanvasEllipse structs
-* Consider whether our API should use Vector2 in place of Point
-* Drawing function convenience overloads (pass x,y instead of Point, Color instead of Brush)
 * Image/Bitmap brushes
 * Linear and radial gradient brushes
 * Can draw onto a bitmap
 * Can draw to a command list
 
 ##### Bitmaps:
-* WinRT IAsync implementation
-* Change IAsyncOperation<ICavasBitmap*> return type to IAsyncOperation<CavasBitmap*> in LoadAcync method in CanvaBitmap
 * Add functionality for LoadAsync method to accept URL
 * Easy way to save bitmaps
 * Read and write the pixels in a bitmap to/from the CPU
