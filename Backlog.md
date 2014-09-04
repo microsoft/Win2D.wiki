@@ -78,7 +78,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Remove checked in PFX files
 * Automate the windows phone unit tests
 * Merge CsConsumer awesomeness into ExampleGallery, then retire CsConsumer and CppConsumer
-* Publish Windows Canvas binaries, so developers won't have to compile the source themselves
+* Publish binaries, so developers won't have to compile the source themselves
 * Generate IDL files from merged winmd that we can ship with our other published headers
 
 ##### Image effect loose ends:
