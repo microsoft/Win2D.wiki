@@ -2,7 +2,7 @@ Win2D is work in progress and is evolving rapidly. The main things we have imple
 
 * Device class
 * Basic drawing functions (line, rect, circle, etc.)
-* Solid color brushes
+* Solid color and image brushes
 * Stroke styles
 * Text strings
 * Basic bitmap loading and drawing
