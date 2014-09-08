@@ -3,18 +3,31 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Effects: use code generation tool to add many more effect types
-* Image/Bitmap brushes
-* Linear and radial gradient brushes
+* Effects: use code generation tool to add more effect types
 * Can draw onto a bitmap
-* Can draw to a command list
+* Linear and radial gradient brushes
+* Move or rename solution files so new customers will find build.cmd before Win2D.sln
+* Versioning scheme for NuGet packages
+* Create a bitmap from WinRT projection of a DXGI surface
+* Figure out debug layer / error reporting mechanism
 
 ##### Bitmaps:
 * Add functionality for LoadAsync method to accept URL
+* DrawImage should support source and destination subregion rectangles
 * Easy way to save bitmaps
 * Read and write the pixels in a bitmap to/from the CPU
+* Can draw to a command list
 * Review image/bitmap API for completeness
-* Create a bitmap from WinRT projection of a DXGI surface
+
+#### Make CanvasControl robust enough to publish an app using it:
+* Investigate potential CanvasControl leaks with installed event handlers
+* CanvasControl calls DXGIDevice::Trim on application suspending
+* CanvasControl handles lost devices
+
+#### Animated rendering:
+* Can draw to a XAML swapchain
+* XAML animated canvas control
+* Animated canvas control VS template for app developers
 
 ##### Geometry:
 * Draw triangle helper
@@ -24,6 +37,13 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Geometry operations (union, intersect etc.)
 * Geometry realization
 * Mesh geometry
+
+#### Image effects:
+* Project all available DImage effect types
+* Matrix5x4 type (used for imaging color transforms)
+* Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
+* Hook up a better error message when DrawImage() fails to attach non-Win2D objects to effect inputs
+* Detailed exception error when trying to set wrong parameter type into an effect
 
 ##### Layers:
 * Design for rationalizing layers and axis aligned clip
@@ -41,8 +61,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 ##### CanvasControl improvements:
 * Multiple CanvasControls should share a single CanvasDevice
 * CanvasControl should allow specific CanvasDevice to be selected by the user
-* CanvasControl calls DXGIDevice::Trim on application suspending
-* CanvasControl handles lost devices
 * Should CanvasControl expose a CanvasBackground setting?
 * How should CanvasControl display itself in the XAML designer?
 * CanvasControl is available in the Visual Studio toolbox
@@ -52,17 +70,11 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Use batched surface image source where suitable (perf optimization)
 * CanvasImageSource - confusing behavior with multiple CreateDrawSession calls
 
-##### Different kinds of swapchain:
-* Can draw to a XAML swapchain
-* XAML animated canvas control
-* Animated canvas control VS template for app developers
+##### More  kinds of swapchain:
 * Can draw to a CoreWindow swapchain
 * ICoreWindow VS template for app developers
 * Can draw to a virtual surface image source
 * XAML virtual canvas control
-
-##### Make debugging easier:
-* Figure out debug layer / error reporting mechanism
 
 ##### Performance:
 * Math C++ implementation optimized to use SIMD/DirectXMath
@@ -80,17 +92,12 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Publish binaries, so developers won't have to compile the source themselves
 * Generate IDL files from merged winmd that we can ship with our other published headers
 
-##### Image effect loose ends:
-* Effects: hook up interop for imaging types (convert back and forth between WinRT and underlying D2D types)
-* Create custom imaging effects
-* Matrix5x4 type (used for imaging color transforms)
-
 ##### Future ambitions, currently only vaguely understood:
+* Create custom imaging effects
 * Available in a default VS install File/New
 * Review code snippets and fill any holes
 * Create samples
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
-* Inking
 * High performance 2D sprites
 * Rationalize WIC projections in WinRT
 * All DWrite functionality is available in WinRT
