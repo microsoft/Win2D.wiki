@@ -19,12 +19,12 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Can draw to a command list
 * Review image/bitmap API for completeness
 
-#### Make CanvasControl robust enough to publish an app using it:
+##### Make CanvasControl robust enough to publish an app using it:
 * Investigate potential CanvasControl leaks with installed event handlers
 * CanvasControl calls DXGIDevice::Trim on application suspending
 * CanvasControl handles lost devices
 
-#### Animated rendering:
+##### Animated rendering:
 * Can draw to a XAML swapchain
 * XAML animated canvas control
 * Animated canvas control VS template for app developers
@@ -38,7 +38,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Geometry realization
 * Mesh geometry
 
-#### Image effects:
+##### Image effects:
 * Project all available DImage effect types
 * Matrix5x4 type (used for imaging color transforms)
 * Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
