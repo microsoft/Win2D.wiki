@@ -3,26 +3,32 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Effects: use code generation tool to add more effect types
-* Can draw onto a bitmap
 * Linear and radial gradient brushes
-* Move or rename solution files so new customers will find build.cmd before Win2D.sln
-* Versioning scheme for NuGet packages
+* Add more CanvasBitmap constructor options (initial data, format, alpha mode, etc.)
+* Allow bitmaps to be created at non-default DPI
+* DrawImage should support source and destination subregion rectangles
+* Add functionality for LoadAsync to accept URL as well as local filenames
 * Create a bitmap from WinRT projection of a DXGI surface
-* Figure out debug layer / error reporting mechanism
+* CanvasImageBrush native interop
+* GaussianBlurEffect.Properties is not accessible in C# - are we using IPropertyValue wrong?
+* Generate static effect uuids based on class names and following RFC 4122 rules
+* Effects: Write formulas for BlendEffect documentation
+* Use codegen tool to project many more DImage effect types
 
 ##### Bitmaps:
-* Add functionality for LoadAsync method to accept URL
-* DrawImage should support source and destination subregion rectangles
 * Easy way to save bitmaps
 * Read and write the pixels in a bitmap to/from the CPU
 * Can draw to a command list
+* I want to be able to find out the extents of a CanvasImage so that I can make sensible decisions about where to draw it
+* I want to load DDS files for use with CanvasBitmap
 * Review image/bitmap API for completeness
 
 ##### Make CanvasControl robust enough to publish an app using it:
 * Investigate potential CanvasControl leaks with installed event handlers
+* Use unbatched surface image source
 * CanvasControl calls DXGIDevice::Trim on application suspending
 * CanvasControl handles lost devices
+* Should CanvasControl do more to help with asynchronous loading?
 
 ##### Animated rendering:
 * Can draw to a XAML swapchain
@@ -39,10 +45,8 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Mesh geometry
 
 ##### Image effects:
-* Project all available DImage effect types
 * Matrix5x4 type (used for imaging color transforms)
 * Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
-* Hook up a better error message when DrawImage() fails to attach non-Win2D objects to effect inputs
 * Detailed exception error when trying to set wrong parameter type into an effect
 
 ##### Layers:
@@ -66,7 +70,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * CanvasControl is available in the Visual Studio toolbox
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
 * Discuss and implement CanvasDrawingSession resetting the transform to identity
-* Use unbatched surface image source
 * Use batched surface image source where suitable (perf optimization)
 * CanvasImageSource - confusing behavior with multiple CreateDrawSession calls
 
@@ -82,14 +85,17 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
 
 ##### Boring engineering infrastructure tasks:
+* Publish binaries, so developers won't have to compile the source themselves
+* Publish samples separately from the product source (eg. MSDN Code Gallery?)
 * Can we get rid of CanvasHardwareAcceleration.Unknown?
+* Hook into the D2D debug layer
 * Simplify or automate pattern for creating interoperable types
 * Interop - find some way to make it hard to accidentally call Make<Foo>(...) rather than fooManager->Create(...)
 * Determine SAL annotation strategy and get all existing code inline with it
 * Remove checked in PFX files
 * Automate the windows phone unit tests
 * Merge CsConsumer awesomeness into ExampleGallery, then retire CsConsumer and CppConsumer
-* Publish binaries, so developers won't have to compile the source themselves
+* All our runtimeclasses should be tested for interface transitivity
 * Generate IDL files from merged winmd that we can ship with our other published headers
 
 ##### Future ambitions, currently only vaguely understood:
@@ -99,6 +105,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Create samples
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
 * High performance 2D sprites
+* Support spritesheets
 * Rationalize WIC projections in WinRT
 * All DWrite functionality is available in WinRT
 * Get the contours of glyphs
