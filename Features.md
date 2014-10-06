@@ -1,13 +1,13 @@
 Win2D is work in progress and is evolving rapidly. The main things we have implemented so far are:
 
 * Device class
-* Basic drawing functions (line, rect, circle, etc.)
-* Solid color and image brushes
+* Drawing functions (line, rect, circle, etc.)
+* Solid color, image, and gradient brushes
 * Stroke styles
-* Text strings
-* Basic bitmap loading and drawing
+* Text drawing
+* Bitmap loading and drawing
 * Render to texture
-* Image effects infrastructure and first 5 effect types (more coming soon)
+* Image processing effects (blur, color adjustments, blend, etc.)
 * Draw to a surface image source (hosted inside XAML)
 * XAML canvas control for simple initialization
 * Vector and matrix math library
