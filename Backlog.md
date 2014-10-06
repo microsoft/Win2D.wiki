@@ -3,30 +3,18 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Linear and radial gradient brushes
-* Add more CanvasBitmap constructor options (initial data, format, alpha mode, etc.)
-* Allow bitmaps to be created at non-default DPI
-* DrawImage should support source and destination subregion rectangles
-* Add functionality for LoadAsync to accept URL as well as local filenames
-* Create a bitmap from WinRT projection of a DXGI surface
-* CanvasImageBrush native interop
-* GaussianBlurEffect.Properties is not accessible in C# - are we using IPropertyValue wrong?
-* Generate static effect uuids based on class names and following RFC 4122 rules
-* Effects: Write formulas for BlendEffect documentation
-* Use codegen tool to project many more DImage effect types
-
-##### Bitmaps:
 * Easy way to save bitmaps
 * Read and write the pixels in a bitmap to/from the CPU
-* Can draw to a command list
+* Review image/bitmap API for completeness and fill in whatever is missing
 * I want to be able to find out the extents of a CanvasImage so that I can make sensible decisions about where to draw it
-* I want to load DDS files for use with CanvasBitmap
-* Review image/bitmap API for completeness
+* Verify CanvasBitmap::LoadAsync behaves correctly with various network related failures
+* Can draw to a command list
 
 ##### Make CanvasControl robust enough to publish an app using it:
 * Investigate potential CanvasControl leaks with installed event handlers
 * Use unbatched surface image source
 * CanvasControl calls DXGIDevice::Trim on application suspending
+* Example Gallery fails store app verifier complaining about "Direct3D feature level support"
 * CanvasControl handles lost devices
 * Should CanvasControl do more to help with asynchronous loading?
 
@@ -45,8 +33,10 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Mesh geometry
 
 ##### Image effects:
-* Matrix5x4 type (used for imaging color transforms)
-* Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
+* Add Matrix5x4 type and project Color Matrix effect
+* Project Convolve Matrix, Discrete Transfer, and Table Transfer effects (requires Blob support)
+* Project HistogramEffect (special case as it doesn't produce a regular image output)
+* Project ColorManagementEffect
 * Detailed exception error when trying to set wrong parameter type into an effect
 
 ##### Layers:
@@ -79,18 +69,28 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Can draw to a virtual surface image source
 * XAML virtual canvas control
 
+##### Interop completeness and quality:
+* Polymorphic interop ICanvasImage from CanvasBitmap, CanvasEffect and CanvasCommandList
+* Revisit ICanvasBitmapResourceCreationAdapter's interface and implementation
+* Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
+* GetOrCreate() should fail at compile-time based on whether or not the wrapper needs a device
+* Interop - find some way to make it hard to accidentally call Make<Foo>(...) rather than fooManager->Create(...)
+
 ##### Performance:
 * Math C++ implementation optimized to use SIMD/DirectXMath
 * Make sure our fast path drawing methods are as fast as possible
+* Investigate making PPL work with async tasks; change CanvasBitmap to use them for chaining tasks
 * Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
+* I want to load DDS files for use with CanvasBitmap
+* Consider making ImageBrush lazily create underlying D2D brushes
 
 ##### Boring engineering infrastructure tasks:
 * Publish binaries, so developers won't have to compile the source themselves
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
 * Can we get rid of CanvasHardwareAcceleration.Unknown?
 * Hook into the D2D debug layer
-* Simplify or automate pattern for creating interoperable types
-* Interop - find some way to make it hard to accidentally call Make<Foo>(...) rather than fooManager->Create(...)
+* Find way to share test helpers.h code between test.internal and test.external
+* Use RAII wrapper for calls to CoTaskMemAlloc
 * Determine SAL annotation strategy and get all existing code inline with it
 * Remove checked in PFX files
 * Automate the windows phone unit tests
@@ -103,6 +103,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Available in a default VS install File/New
 * Review code snippets and fill any holes
 * Create samples
+* Example Gallery could have prettier icons
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
 * High performance 2D sprites
 * Support spritesheets
