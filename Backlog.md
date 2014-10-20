@@ -3,20 +3,17 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Easy way to save bitmaps
-* Read and write the pixels in a bitmap to/from the CPU
-* Review image/bitmap API for completeness and fill in whatever is missing
-* I want to be able to find out the extents of a CanvasImage so that I can make sensible decisions about where to draw it
-* Verify CanvasBitmap::LoadAsync behaves correctly with various network related failures
-* Can draw to a command list
-
-##### Make CanvasControl robust enough to publish an app using it:
+* Write the pixels in a bitmap from the CPU
+* Bitmap API completeness (more DrawImage overloads, bitmap copy, load/save with streams)
 * Investigate potential CanvasControl leaks with installed event handlers
-* Use unbatched surface image source
 * CanvasControl calls DXGIDevice::Trim on application suspending
-* Example Gallery fails store app verifier complaining about "Direct3D feature level support"
 * CanvasControl handles lost devices
+* Example Gallery fails store app verifier complaining about "Direct3D feature level support"
+* Use unbatched surface image source
+* Project Convolve Matrix, Discrete Transfer, and Table Transfer effects (requires Blob support)
+* Detailed exception error when trying to set wrong parameter type into an effect
 * Should CanvasControl do more to help with asynchronous loading?
+* Investigate making PPL work with async tasks; change CanvasBitmap to use them for chaining tasks
 
 ##### Animated rendering:
 * Can draw to a XAML swapchain
@@ -24,6 +21,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Animated canvas control VS template for app developers
 
 ##### Geometry:
+* Can draw to a command list
 * Draw triangle helper
 * Geometry primitives (rectangle, ellipse, etc.)
 * Design for rationalizing different approaches to cacheable tessellation (geometry realization, mesh geometry, etc.)
@@ -31,13 +29,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Geometry operations (union, intersect etc.)
 * Geometry realization
 * Mesh geometry
-
-##### Image effects:
-* Add Matrix5x4 type and project Color Matrix effect
-* Project Convolve Matrix, Discrete Transfer, and Table Transfer effects (requires Blob support)
-* Project HistogramEffect (special case as it doesn't produce a regular image output)
-* Project ColorManagementEffect
-* Detailed exception error when trying to set wrong parameter type into an effect
 
 ##### Layers:
 * Design for rationalizing layers and axis aligned clip
@@ -72,16 +63,20 @@ If you have feedback on the contents or ordering of this backlog, please create 
 ##### Interop completeness and quality:
 * Polymorphic interop ICanvasImage from CanvasBitmap, CanvasEffect and CanvasCommandList
 * Revisit ICanvasBitmapResourceCreationAdapter's interface and implementation
-* Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
 * GetOrCreate() should fail at compile-time based on whether or not the wrapper needs a device
 * Interop - find some way to make it hard to accidentally call Make<Foo>(...) rather than fooManager->Create(...)
+
+##### Image effects completeness:
+* Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
+* Project ColorManagementEffect
+* Project HistogramEffect (special case as it doesn't produce a regular image output)
 
 ##### Performance:
 * Math C++ implementation optimized to use SIMD/DirectXMath
 * Make sure our fast path drawing methods are as fast as possible
-* Investigate making PPL work with async tasks; change CanvasBitmap to use them for chaining tasks
 * Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
 * I want to load DDS files for use with CanvasBitmap
+* Ensure CanvasBitmap GetBytes+SetBytes work with BC* image formats
 * Consider making ImageBrush lazily create underlying D2D brushes
 
 ##### Boring engineering infrastructure tasks:
@@ -105,9 +100,11 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Create samples
 * Example Gallery could have prettier icons
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
+* Support saving CanvasBitmap with pixel formats other than 32bppPBGRA to disk
 * High performance 2D sprites
 * Support spritesheets
 * Rationalize WIC projections in WinRT
+* Support animated GIF rendering
 * All DWrite functionality is available in WinRT
 * Get the contours of glyphs
 * Easy way to save and restore state
@@ -118,5 +115,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Geometry tessellate
 * Extracting the contents of a geometry
 * Extracting the contents of a command list
+* Support large (greater than GPU HW limit) images
 * Printing
 * Stereoscopic rendering
