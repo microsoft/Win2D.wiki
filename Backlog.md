@@ -3,32 +3,27 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Write the pixels in a bitmap from the CPU
-* Bitmap API completeness (more DrawImage overloads, bitmap copy, load/save with streams)
-* Investigate potential CanvasControl leaks with installed event handlers
-* CanvasControl calls DXGIDevice::Trim on application suspending
-* CanvasControl handles lost devices
-* Example Gallery fails store app verifier complaining about "Direct3D feature level support"
-* Use unbatched surface image source
-* Project Convolve Matrix, Discrete Transfer, and Table Transfer effects (requires Blob support)
-* Detailed exception error when trying to set wrong parameter type into an effect
-* Should CanvasControl do more to help with asynchronous loading?
-* Investigate making PPL work with async tasks; change CanvasBitmap to use them for chaining tasks
-
-##### Animated rendering:
 * Can draw to a XAML swapchain
 * XAML animated canvas control
-* Animated canvas control VS template for app developers
+* Animated canvas control VS template for app developers?
+* SetColors should provide a better error message if called on a bitmap of the wrong format
+* CanvasControl adding/remove Draw handler should trigger redraw
+* CanvasImageSource.CreateDrawingSession - overload the takes a subregion to update needs to adjust the transform accordingly
+* Should CanvasControl do more to help with asynchronous loading?
+* Some effect properties specify angles in degrees. Should they use radians?
+* Image effects don't work properly in high DPI scenarios
+* CanvasRenderTarget constructors - get crisp on what the width/height units are
+* Generate signed builds in preparation for shipping binaries via NuGet
 
 ##### Geometry:
 * Can draw to a command list
-* Draw triangle helper
 * Geometry primitives (rectangle, ellipse, etc.)
 * Design for rationalizing different approaches to cacheable tessellation (geometry realization, mesh geometry, etc.)
 * Path geometry
 * Geometry operations (union, intersect etc.)
 * Geometry realization
 * Mesh geometry
+* Draw triangle helper
 
 ##### Layers:
 * Design for rationalizing layers and axis aligned clip
@@ -46,13 +41,11 @@ If you have feedback on the contents or ordering of this backlog, please create 
 ##### CanvasControl improvements:
 * Multiple CanvasControls should share a single CanvasDevice
 * CanvasControl should allow specific CanvasDevice to be selected by the user
-* Should CanvasControl expose a CanvasBackground setting?
 * How should CanvasControl display itself in the XAML designer?
+* CanvasControl should show up as ClearColor even when no draw handler registered
 * CanvasControl is available in the Visual Studio toolbox
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
 * Discuss and implement CanvasDrawingSession resetting the transform to identity
-* Use batched surface image source where suitable (perf optimization)
-* CanvasImageSource - confusing behavior with multiple CreateDrawSession calls
 
 ##### More  kinds of swapchain:
 * Can draw to a CoreWindow swapchain
@@ -83,6 +76,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Publish binaries, so developers won't have to compile the source themselves
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
 * Can we get rid of CanvasHardwareAcceleration.Unknown?
+* Deferred drawing errors are reported in a helpful way (use unbatched surface image source?)
 * Hook into the D2D debug layer
 * Find way to share test helpers.h code between test.internal and test.external
 * Use RAII wrapper for calls to CoTaskMemAlloc
