@@ -5,18 +5,17 @@ If you have feedback on the contents or ordering of this backlog, please create 
 ##### Current sprint (actively being worked on as you read this):
 * Can draw to a XAML swapchain
 * XAML animated canvas control
-* Animated canvas control VS template for app developers?
 * SetColors should provide a better error message if called on a bitmap of the wrong format
-* CanvasControl adding/remove Draw handler should trigger redraw
-* CanvasImageSource.CreateDrawingSession - overload the takes a subregion to update needs to adjust the transform accordingly
 * Should CanvasControl do more to help with asynchronous loading?
-* Some effect properties specify angles in degrees. Should they use radians?
-* Image effects don't work properly in high DPI scenarios
-* CanvasRenderTarget constructors - get crisp on what the width/height units are
-* Generate signed builds in preparation for shipping binaries via NuGet
+* Can draw to a command list
+* Better support for high DPI displays
+* Naming inconsistency: LoadAsync vs. SaveToFileAsync and SaveToStreamAsync
+* Review API for constructor options that aren't also exposed as property getters (eg. CanvasBitmap.AlphaMode)
+
+##### Better animation support:
+* CanvasAnimatedControl supports CoreIndependentInput
 
 ##### Geometry:
-* Can draw to a command list
 * Geometry primitives (rectangle, ellipse, etc.)
 * Design for rationalizing different approaches to cacheable tessellation (geometry realization, mesh geometry, etc.)
 * Path geometry
@@ -42,10 +41,10 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Multiple CanvasControls should share a single CanvasDevice
 * CanvasControl should allow specific CanvasDevice to be selected by the user
 * How should CanvasControl display itself in the XAML designer?
-* CanvasControl should show up as ClearColor even when no draw handler registered
 * CanvasControl is available in the Visual Studio toolbox
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
 * Discuss and implement CanvasDrawingSession resetting the transform to identity
+* It should be easier to write robust code that doesn't use CanvasControl
 
 ##### More  kinds of swapchain:
 * Can draw to a CoreWindow swapchain
