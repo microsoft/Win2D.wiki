@@ -3,19 +3,18 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Can draw to a XAML swapchain
+* Should effects default to hard rather than soft border mode?
 * XAML animated canvas control
-* SetColors should provide a better error message if called on a bitmap of the wrong format
-* Should CanvasControl do more to help with asynchronous loading?
-* Can draw to a command list
-* Better support for high DPI displays
-* Naming inconsistency: LoadAsync vs. SaveToFileAsync and SaveToStreamAsync
+* Ensure CanvasSwapChain.ResizeBuffers works correctly on phone 8.1
+* Ensure CanvasSwapChain conforms to new DPI semantics and behavior
 * Review API for constructor options that aren't also exposed as property getters (eg. CanvasBitmap.AlphaMode)
-
-##### Better animation support:
+* CanvasSwapChain supports full range of present options
+* CanvasAnimatedControl supports fixed-resolution mode
 * CanvasAnimatedControl supports CoreIndependentInput
+* Can draw to a command list
 
 ##### Geometry:
+* DrawRectangle size appears to be 1 too big
 * Geometry primitives (rectangle, ellipse, etc.)
 * Design for rationalizing different approaches to cacheable tessellation (geometry realization, mesh geometry, etc.)
 * Path geometry
@@ -38,7 +37,9 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Simple custom font loading
 
 ##### CanvasControl improvements:
+* CanvasControl extension method / headers to make it nicer to set asynchronous create resources
 * Multiple CanvasControls should share a single CanvasDevice
+* CanvasCreateResourcesEventArgs should be activatable
 * CanvasControl should allow specific CanvasDevice to be selected by the user
 * How should CanvasControl display itself in the XAML designer?
 * CanvasControl is available in the Visual Studio toolbox
@@ -72,7 +73,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Consider making ImageBrush lazily create underlying D2D brushes
 
 ##### Boring engineering infrastructure tasks:
-* Publish binaries, so developers won't have to compile the source themselves
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
 * Can we get rid of CanvasHardwareAcceleration.Unknown?
 * Deferred drawing errors are reported in a helpful way (use unbatched surface image source?)
