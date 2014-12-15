@@ -3,15 +3,11 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Should effects default to hard rather than soft border mode?
 * XAML animated canvas control
-* Ensure CanvasSwapChain.ResizeBuffers works correctly on phone 8.1
-* Ensure CanvasSwapChain conforms to new DPI semantics and behavior
-* Review API for constructor options that aren't also exposed as property getters (eg. CanvasBitmap.AlphaMode)
-* CanvasSwapChain supports full range of present options
 * CanvasAnimatedControl supports fixed-resolution mode
 * CanvasAnimatedControl supports CoreIndependentInput
-* Can draw to a command list
+* How about async loading after the initial CreateResources?
+* SizeInPixels represents pixel dimensions using floats - should we use ints for pixel dimensions?
 
 ##### Geometry:
 * DrawRectangle size appears to be 1 too big
@@ -44,11 +40,13 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * How should CanvasControl display itself in the XAML designer?
 * CanvasControl is available in the Visual Studio toolbox
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
+* Debt: CanvasDrawingSession architecture is focused on CanvasImageSource and doesn't fit nicely with anything else
 * Discuss and implement CanvasDrawingSession resetting the transform to identity
 * It should be easier to write robust code that doesn't use CanvasControl
 
 ##### More  kinds of swapchain:
 * Can draw to a CoreWindow swapchain
+* Make CanvasSwapChain.ResizeBuffers work with phone 8.1 CoreWindow
 * ICoreWindow VS template for app developers
 * Can draw to a virtual surface image source
 * XAML virtual canvas control
@@ -63,6 +61,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
 * Project ColorManagementEffect
 * Project HistogramEffect (special case as it doesn't produce a regular image output)
+* Work through implications of effects in command lists
 
 ##### Performance:
 * Math C++ implementation optimized to use SIMD/DirectXMath
@@ -80,6 +79,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Find way to share test helpers.h code between test.internal and test.external
 * Use RAII wrapper for calls to CoTaskMemAlloc
 * Determine SAL annotation strategy and get all existing code inline with it
+* It is too difficult to run the Windows Store style tests on a fresh box
 * Remove checked in PFX files
 * Automate the windows phone unit tests
 * Merge CsConsumer awesomeness into ExampleGallery, then retire CsConsumer and CppConsumer
