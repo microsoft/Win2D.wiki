@@ -4,13 +4,16 @@ If you have feedback on the contents or ordering of this backlog, please create 
 
 ##### Current sprint (actively being worked on as you read this):
 * XAML animated canvas control
+* CanvasAnimatedControl supports easy input
 * CanvasAnimatedControl supports fixed-resolution mode
-* CanvasAnimatedControl supports CoreIndependentInput
+* Should StepTimer sleep or busy wait, if there are a lot of ticks left?
+* DrawRectangle size appears to be 1 too big
 * How about async loading after the initial CreateResources?
-* SizeInPixels represents pixel dimensions using floats - should we use ints for pixel dimensions?
+* Impose new UI-thread-only restrictions for CanvasControl methods
+* Check all callbacks are holding a reference to 'this' as appropriate
+* Add CanvasAnimatedControl to ExampleGallery DPI test
 
 ##### Geometry:
-* DrawRectangle size appears to be 1 too big
 * Geometry primitives (rectangle, ellipse, etc.)
 * Design for rationalizing different approaches to cacheable tessellation (geometry realization, mesh geometry, etc.)
 * Path geometry
@@ -64,7 +67,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Work through implications of effects in command lists
 
 ##### Performance:
-* Math C++ implementation optimized to use SIMD/DirectXMath
 * Make sure our fast path drawing methods are as fast as possible
 * Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
 * I want to load DDS files for use with CanvasBitmap
