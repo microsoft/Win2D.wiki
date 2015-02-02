@@ -10,6 +10,7 @@ Win2D is work in progress and is evolving rapidly. The main things we have imple
 * Image processing effects (blur, color adjustments, blend, etc.)
 * Draw to a surface image source or swapchain (hosted inside XAML)
 * XAML canvas control for simple initialization
+* XAML animated control provides game loop programming model
 * Vector and matrix math library
 * NuGet packages make it easy to add Win2D to your project
 * Reference documentation
