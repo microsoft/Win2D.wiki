@@ -3,21 +3,26 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* XAML animated canvas control
-* CanvasAnimatedControl supports easy input
-* CanvasAnimatedControl supports fixed-resolution mode
-* Should StepTimer sleep or busy wait, if there are a lot of ticks left?
-* DrawRectangle size appears to be 1 too big
-* How about async loading after the initial CreateResources?
-* Impose new UI-thread-only restrictions for CanvasControl methods
+* Avoid restarting the render thread after composition scale change or size change
+* Investigate whether elapsed time needs to be reset as a result of changes in clear color, target changes
+* Investigate whether m_forceUpdate is necessary for controlling updates as a result of target changes
+* When I launch an app using CanvasAnimatedControl, it always calls StartUpdateRenderLoop twice in succession
+* Ensure that paused animated controls have the right clear behavior
+* Better organize source files into subfolders
+* CanvasAnimatedControl fails if its size is 0,0
+* CanvasAnimatedControl shouldn't call Draw when the control Visibility = Collapsed
+* Controls should clean up graphics resources in response to Unloaded (github #37)
+* Investigate whether there are cases where an animated control's completed handler prevents its deletion
 * Check all callbacks are holding a reference to 'this' as appropriate
-* Add CanvasAnimatedControl to ExampleGallery DPI test
+* Add a Size property to CanvasControl
+* Make AsyncOperation::GetResults always return S_OK to conform to MSDN description
+* Overall design for geometry in Win2D
+* Geometry primitives (rectangle, ellipse, etc.)
+* Geometry operations (union, intersect etc.)
+* Path geometry
 
 ##### Geometry:
-* Geometry primitives (rectangle, ellipse, etc.)
 * Design for rationalizing different approaches to cacheable tessellation (geometry realization, mesh geometry, etc.)
-* Path geometry
-* Geometry operations (union, intersect etc.)
 * Geometry realization
 * Mesh geometry
 * Draw triangle helper
@@ -26,7 +31,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Design for rationalizing layers and axis aligned clip
 * Layers
 * Axis aligned clip
-* Project interpolation modes and composite modes
 
 ##### Better text support:
 * I can draw a text layout
@@ -35,12 +39,20 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Reconcile the various text direction / flow options between XAML and DWrite
 * Simple custom font loading
 
+##### CanvasAnimatedControl improvements:
+* Need way to RunAsync on CanvasAnimatedControl's update/render thread
+* Revisit design of having input events not fire if CanvasAnimatedControl is paused
+* Update Example Gallery game of life to use CanvasAnimatedControl
+* CanvasAnimatedControl supports keyboard input
+* CanvasAnimatedControl supports scaler to render at non-display resolution
+* Should StepTimer sleep or busy wait, if there are a lot of ticks left?
+* CanvasAnimatedControl doesn't display the proper clear color in the VS XAML designer
+
 ##### CanvasControl improvements:
 * CanvasControl extension method / headers to make it nicer to set asynchronous create resources
 * Multiple CanvasControls should share a single CanvasDevice
 * CanvasCreateResourcesEventArgs should be activatable
 * CanvasControl should allow specific CanvasDevice to be selected by the user
-* How should CanvasControl display itself in the XAML designer?
 * CanvasControl is available in the Visual Studio toolbox
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
 * Debt: CanvasDrawingSession architecture is focused on CanvasImageSource and doesn't fit nicely with anything else
@@ -74,12 +86,12 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Consider making ImageBrush lazily create underlying D2D brushes
 
 ##### Boring engineering infrastructure tasks:
+* Consume Win2D via nuget packages within Win2D.sln
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
 * Can we get rid of CanvasHardwareAcceleration.Unknown?
 * Deferred drawing errors are reported in a helpful way (use unbatched surface image source?)
 * Hook into the D2D debug layer
 * Find way to share test helpers.h code between test.internal and test.external
-* Use RAII wrapper for calls to CoTaskMemAlloc
 * Determine SAL annotation strategy and get all existing code inline with it
 * It is too difficult to run the Windows Store style tests on a fresh box
 * Remove checked in PFX files
