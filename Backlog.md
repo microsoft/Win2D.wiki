@@ -3,41 +3,38 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Avoid restarting the render thread after composition scale change or size change
-* Investigate whether elapsed time needs to be reset as a result of changes in clear color, target changes
-* Investigate whether m_forceUpdate is necessary for controlling updates as a result of target changes
-* When I launch an app using CanvasAnimatedControl, it always calls StartUpdateRenderLoop twice in succession
-* Ensure that paused animated controls have the right clear behavior
-* Better organize source files into subfolders
-* CanvasAnimatedControl fails if its size is 0,0
-* CanvasAnimatedControl shouldn't call Draw when the control Visibility = Collapsed
-* Controls should clean up graphics resources in response to Unloaded (github #37)
-* Investigate whether there are cases where an animated control's completed handler prevents its deletion
-* Check all callbacks are holding a reference to 'this' as appropriate
-* Add a Size property to CanvasControl
-* Make AsyncOperation::GetResults always return S_OK to conform to MSDN description
-* Overall design for geometry in Win2D
-* Geometry primitives (rectangle, ellipse, etc.)
 * Geometry operations (union, intersect etc.)
-* Path geometry
-
-##### Geometry:
-* Design for rationalizing different approaches to cacheable tessellation (geometry realization, mesh geometry, etc.)
+* Transformed geometry and geometry groups
+* Design for cacheable geometry tessellation (realization)
 * Geometry realization
-* Mesh geometry
-* Draw triangle helper
-
-##### Layers:
+* Tool to simplify generating D2D interface mocks
+* Changing CanvasAnimatedControl size should trigger a redraw even when paused
+* Document the behavior and corner cases of fixed timestep in more detail
+* Simple custom font loading
+* Controls should clean up graphics resources in response to Unloaded (github #37)
+* Add a Size property to CanvasControl
+* When debugging winrt.test.internal, vstest.executionengine hits mysterious AV on shutdown (even though all the tests pass)
+* Instance leak detection mechanism
+* Tidy up #includes: more stuff in the .pch, remove duplicated includes
+* App suspend/resume crashes Example Gallery DPI demo
+* Investigate why hooking the Draw event stops CanvasControl ever being garbage collected
 * Design for rationalizing layers and axis aligned clip
 * Layers
 * Axis aligned clip
+
+##### Drawing helpers:
+* BeginFigure should have an overload that takes x,y floats rather than Vector2, same as the various Add* methods
+* DrawGeometry helper overloads that take a position parameter to translate the geometry
+* Easier to use arc helper for building path geometries
+* As we gain experience using geometry, reevaluate whether EndFigure should have an overload that omits the CanvasFigureLoop parameter
+* Draw triangle helper?
+* FillOpacityMask
 
 ##### Better text support:
 * I can draw a text layout
 * I can measure the extents of some text
 * Evaluate interop behavior of CanvasTextFormat once we have some more experience with using it
 * Reconcile the various text direction / flow options between XAML and DWrite
-* Simple custom font loading
 
 ##### CanvasAnimatedControl improvements:
 * Need way to RunAsync on CanvasAnimatedControl's update/render thread
@@ -45,6 +42,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Update Example Gallery game of life to use CanvasAnimatedControl
 * CanvasAnimatedControl supports keyboard input
 * CanvasAnimatedControl supports scaler to render at non-display resolution
+* CanvasAnimatedControl should skip Draw if the window is invisible (eg. app minimized)
 * Should StepTimer sleep or busy wait, if there are a lot of ticks left?
 * CanvasAnimatedControl doesn't display the proper clear color in the VS XAML designer
 
@@ -81,18 +79,21 @@ If you have feedback on the contents or ordering of this backlog, please create 
 ##### Performance:
 * Make sure our fast path drawing methods are as fast as possible
 * Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
+* CanvasBitmap.CopyPixelsFromBitmap should support copying between bitmaps of different devices
 * I want to load DDS files for use with CanvasBitmap
 * Ensure CanvasBitmap GetBytes+SetBytes work with BC* image formats
 * Consider making ImageBrush lazily create underlying D2D brushes
 
 ##### Boring engineering infrastructure tasks:
 * Consume Win2D via nuget packages within Win2D.sln
+* We should consider renaming the top-level 'tests' folder to 'demos' (or merging with 'samples'?)
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
 * Can we get rid of CanvasHardwareAcceleration.Unknown?
 * Deferred drawing errors are reported in a helpful way (use unbatched surface image source?)
 * Hook into the D2D debug layer
 * Find way to share test helpers.h code between test.internal and test.external
 * Determine SAL annotation strategy and get all existing code inline with it
+* Use Sandcastle nuget package so there's one less step in configuring a new PC
 * It is too difficult to run the Windows Store style tests on a fresh box
 * Remove checked in PFX files
 * Automate the windows phone unit tests
