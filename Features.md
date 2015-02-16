@@ -7,6 +7,7 @@ Win2D is work in progress and is evolving rapidly. The main things we have imple
 * Text drawing
 * Bitmap loading, drawing, and saving
 * Render to texture
+* Filled and stroked path geometries
 * Image processing effects (blur, color adjustments, blend, etc.)
 * Draw to a surface image source or swapchain (hosted inside XAML)
 * XAML canvas control for simple initialization
