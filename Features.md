@@ -1,20 +1,20 @@
 Win2D is work in progress and is evolving rapidly. The main things we have implemented so far are:
 
-* Device class
-* Drawing functions (line, rect, circle, etc.)
+* Primitive drawing functions (line, rect, circle, etc.)
 * Solid color, image, and gradient brushes
-* Stroke styles
+* Stroke styles (dotted, dashed)
 * Text drawing
 * Bitmap loading, drawing, and saving
 * Render to texture
-* Filled and stroked path geometries
+* Draw and manipulate arbitrarily complex geometric shapes (union, intersect, compute point on path, etc.)
 * Image processing effects (blur, color adjustments, blend, etc.)
+* Use layers to modify opacity or clip a group of drawing operations
 * Draw to a surface image source or swapchain (hosted inside XAML)
 * XAML canvas control for simple initialization
 * XAML animated control provides game loop programming model
 * Vector and matrix math library
 * NuGet packages make it easy to add Win2D to your project
-* Reference documentation
+* API reference documentation
 * Interop to and from underlying native types (mix & match Win2D with native D2D)
 
 Check out the [product backlog](Backlog) to see what we plan to work on next.
