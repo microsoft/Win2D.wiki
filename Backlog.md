@@ -60,6 +60,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
 * It should be easier to write robust code that doesn't use CanvasControl
 * CanvasCreateResourcesEventArgs should be activatable
+* Allow gradient brush RelativeToBoundingBox co-ordinate mode
 
 ##### Virtual surfaces:
 * Can draw to a virtual surface image source
