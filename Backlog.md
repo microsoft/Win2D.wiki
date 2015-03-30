@@ -2,38 +2,32 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
-##### Current sprint (actively being worked on as you read this):
-* CanvasTextLayout allows a CanvasBrush to override a region of the layout (multiple colors within a single layout)
-* CanvasTimingInformation.IsRunningSlowly does not work correctly
-* Need a way to RunAsync on CanvasAnimatedControl's update/render thread
-* CanvasSwapChain.ResizeBuffers should allow the DPI to change as well as the size
-* AnimatedControl - what happens if SetPointerCapture called and then game loop thread torn down? (Pointer capture has thread affinity)
-* AnimatedControl - verify SetPointerCapture / ReleasePointerCapture works on phone
-* Can we get rid of CanvasHardwareAcceleration.Unknown?
-* Discuss and implement CanvasDrawingSession resetting the transform to identity
+##### For the [Build](http://www.buildwindows.com) conference (actively being worked on as you read this):
 * Revisit DrawImage overloads to minimize frustration factor
-* Debt: shorten include paths, make sure that the correct pch.h gets picked up in all cases
-* CanvasAnimatedControl should skip Draw if the window is invisible (eg. app minimized)
-* Should StepTimer sleep or busy wait, if there are a lot of ticks left?
 * Evaluate whether any more structure in the Microsoft.Graphics.Canvas namespace would help remove clutter
 * Reconcile the various text direction / flow options between XAML and DWrite
-* Hooking events creates cycles that prevents our controls ever getting recycled
-* Example Gallery should have prettier icons
-* Review D2D API for all areas exposed in Win2D, to make sure we're not missing any knobs, bells or whistles
-* CanvasAnimatedControl Unload event handler crash
-
-##### Soon but not this sprint:
+* Weird interaction between CanvasTextFormat.LineSpacing and LineSpacingMethod
+* Is CanvasSwapChain.ResizeBuffers DPI parameter in the right order?
+* Sandcastle package should not be restored when building win2d.sln
 * Ship the ABI header
+
+##### Soon but after [Build](http://www.buildwindows.com):
+* 8.1 version of Example Gallery flickers when the window is resized on Win10
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
-* Publish Example Gallery to the Windows and Phone store
 * Multiple controls should share a single CanvasDevice
+* ExampleGallery should have example of creating and using a usercontrol that uses canvas (eg a graphing control)
 * Controls should allow a specific CanvasDevice to be selected by the user
 * Easy way to turn on the debug layer when using CanvasControl or CanvasAnimatedControl
 * Should we enable the D3D debug layer when CanvasDebugLevel is set?
+* CanvasAnimatedControl should skip Draw if the window is invisible (eg. app minimized)
+* Should StepTimer sleep or busy wait, if there are a lot of ticks left?
+* CanvasBitmap load/save functions (and anything else that directly uses D3D immediate context) need D3D level device access synchronisation
 * CanvasImageBrush cannot set opacity before sourcerect when source is not bitmap
 
 ##### Interop completeness and quality:
 * Polymorphic interop ICanvasImage from CanvasBitmap, CanvasEffect and CanvasCommandList
+* Allow brushes to have polymorphic interop
+* It'd be great if CanvasTextLayout wasn't a device dependent resource (currently it is, but only for interop reasons)
 * Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
 * Evaluate interop behavior of CanvasTextFormat once we have some more experience with using it
 * Update docs to indicate interop type when it's not clear
@@ -45,10 +39,11 @@ If you have feedback on the contents or ordering of this backlog, please create 
 ##### Image effects completeness:
 * Project ColorManagementEffect
 * Project HistogramEffect (special case as it doesn't produce a regular image output)
+* Add wrapper around ColorMatrixEffect to invert an image
 * Work through implications of effects in command lists
 
 ##### CanvasAnimatedControl improvements:
-* Revisit design of having input events not fire if CanvasAnimatedControl is paused
+* Revisit design of having input events not fire, or RunGameLoopThreadAsync work not run, if CanvasAnimatedControl is paused
 * Update Example Gallery game of life to use CanvasAnimatedControl
 * CanvasAnimatedControl supports keyboard input
 * CanvasAnimatedControl supports scaler to render at non-display resolution
@@ -60,7 +55,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
 * It should be easier to write robust code that doesn't use CanvasControl
 * CanvasCreateResourcesEventArgs should be activatable
-* Allow gradient brush RelativeToBoundingBox co-ordinate mode
 
 ##### Virtual surfaces:
 * Can draw to a virtual surface image source
@@ -81,9 +75,28 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Ensure CanvasBitmap GetBytes+SetBytes work with BC* image formats
 * Consider making ImageBrush lazily create underlying D2D brushes
 
+##### API completeness
+* API completeness: expose SetRenderingControls (buffer precision and tile size)
+* API completeness: expose DrawingStateBlock
+* API completeness: expose text layout GetLineMetrics and GetClusterMetrics
+* API completeness: expose effect configuration properties (D2D1_PROPERTY_CACHED, D2D1_PROPERTY_PRECISION)
+* API completeness: expose effect dirty rect tracking (GetEffectInvalidRectangles, GetEffectRequiredInputRectangles, InvalidateEffectInputRectangle)
+* API completeness: expose caps queries (ID2D1DeviceContext::IsBufferPrecisionSupported+IsDxgiFormatSupported, ID2D1RenderTarget::IsSupported)
+* API completeness: expose Device.RenderingPriority
+* API completeness: expose Device.ClearResources
+* API completeness: expose Device.MaximumTextureMemory
+* API completeness: expose ID2D1RenderTarget::Flush
+* API completeness: expose ID2D1MultiThread
+
+##### Samples
+* We should consider renaming the top-level 'tests' folder to 'demos' (or merging with 'samples'?)
+* Add example to ExampleGallery showing how to use a render target to persist contents between frames
+* DPI Example XAML UI is wrong on WP 8.1 - IntermediateMode.None shows as "DPI" in the UI
+* Example Gallery thumbnail generator should use RunOnGameLoopThreadAsync
+* Building CoreWindowExample leaves droppings in win2d\tests\CoreWindowExample\Windows\bin
+
 ##### Boring engineering infrastructure tasks:
 * Consume Win2D via nuget packages within Win2D.sln
-* We should consider renaming the top-level 'tests' folder to 'demos' (or merging with 'samples'?)
 * Scrub docs to specify when a parameter is optional
 * Deferred drawing errors are reported in a helpful way (use unbatched surface image source?)
 * Hook into the D2D debug layer
@@ -100,6 +113,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Create custom imaging effects
 * High performance 2D sprites
 * Support spritesheets
+* Allow brush mapping mode? (github #49) - Support gradient brush RelativeToBoundingBox co-ordinate mode
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
 * Support saving CanvasBitmap with pixel formats other than 32bppPBGRA to disk
 * All DWrite functionality is available in WinRT
