@@ -3,16 +3,12 @@ Win2D is a work in progress and is evolving rapidly. The goal of releasing this 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### For the [Build](http://www.buildwindows.com) conference (actively being worked on as you read this):
-* Revisit DrawImage overloads to minimize frustration factor
-* Evaluate whether any more structure in the Microsoft.Graphics.Canvas namespace would help remove clutter
-* Reconcile the various text direction / flow options between XAML and DWrite
+* Sandcastle package should not be restored when building win2d.sln
+* Should CanvasTextLayout constructor arguments be called "width, height" rather than "max width, max height"?
 * Weird interaction between CanvasTextFormat.LineSpacing and LineSpacingMethod
 * Is CanvasSwapChain.ResizeBuffers DPI parameter in the right order?
-* Sandcastle package should not be restored when building win2d.sln
-* Ship the ABI header
 
 ##### Soon but after [Build](http://www.buildwindows.com):
-* 8.1 version of Example Gallery flickers when the window is resized on Win10
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
 * Multiple controls should share a single CanvasDevice
 * ExampleGallery should have example of creating and using a usercontrol that uses canvas (eg a graphing control)
@@ -23,6 +19,8 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Should StepTimer sleep or busy wait, if there are a lot of ticks left?
 * CanvasBitmap load/save functions (and anything else that directly uses D3D immediate context) need D3D level device access synchronisation
 * CanvasImageBrush cannot set opacity before sourcerect when source is not bitmap
+* DrawImage destrect emulation has artifacts when sourcerect outside original image
+* In a UAP project, XAML controls cannot be instantiated in designer
 
 ##### Interop completeness and quality:
 * Polymorphic interop ICanvasImage from CanvasBitmap, CanvasEffect and CanvasCommandList
@@ -30,6 +28,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * It'd be great if CanvasTextLayout wasn't a device dependent resource (currently it is, but only for interop reasons)
 * Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
 * Evaluate interop behavior of CanvasTextFormat once we have some more experience with using it
+* CanvasTextFormat interop falls down if you modify the dwrite object and then try and set the Win2D properties back to the same value
 * Update docs to indicate interop type when it's not clear
 * Revisit ICanvasBitmapResourceCreationAdapter's interface and implementation
 * GetOrCreate() should fail at compile-time based on whether or not the wrapper needs a device
@@ -67,6 +66,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Make CanvasSwapChain.ResizeBuffers work with phone 8.1 CoreWindow
 
 ##### Performance:
+* Read bitmap contents without memory allocation (GetPixelBytes overload that takes an IBuffer)
 * Make sure our fast path drawing methods are as fast as possible
 * Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
 * Investigate performance glitch when changing Example Gallery custom fonts to draw everything as a single text layout
@@ -87,13 +87,19 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * API completeness: expose Device.MaximumTextureMemory
 * API completeness: expose ID2D1RenderTarget::Flush
 * API completeness: expose ID2D1MultiThread
+* Add exposure for ID2D1DeviceContext::SetTextRenderingParams, particularly for text outline mode
+* Ability to clone a CanvasTextFormat
+* Consider adding CanvasStrokeStyle.Hairline (static property to create a hairline stroke style)
 
-##### Samples
+##### Samples and documentation
 * We should consider renaming the top-level 'tests' folder to 'demos' (or merging with 'samples'?)
+* Add D3D interop sample (using DirectXTK?) to Example Gallery
 * Add example to ExampleGallery showing how to use a render target to persist contents between frames
+* Blog post showing recommended way of creating a UserControl
+* Document that CopyPixelsFromBitmap cannot copy onto itself
+* Make it more obvious that you're not supposed to use ClearType on a transparent background
 * DPI Example XAML UI is wrong on WP 8.1 - IntermediateMode.None shows as "DPI" in the UI
 * Example Gallery thumbnail generator should use RunOnGameLoopThreadAsync
-* Building CoreWindowExample leaves droppings in win2d\tests\CoreWindowExample\Windows\bin
 
 ##### Boring engineering infrastructure tasks:
 * Consume Win2D via nuget packages within Win2D.sln
@@ -107,7 +113,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Automate the windows phone unit tests
 * Merge CsConsumer awesomeness into ExampleGallery, then retire CsConsumer
 * All our runtimeclasses should be tested for interface transitivity
-* Remove canvas.codegen.cpp (as it is empty)
+* Can't build a Win2D C# Windows Runtime Component: "Windows.Foundation.Point was found in multiple referenced winmd files"
 
 ##### Future ambitions, currently only vaguely understood:
 * Create custom imaging effects
