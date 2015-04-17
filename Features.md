@@ -1,4 +1,4 @@
-Win2D is work in progress and is evolving rapidly. The main things we have implemented so far are:
+The main things we have implemented in Win2D so far are:
 
 * Primitive drawing functions (line, rect, circle, etc.)
 * Solid color, image, and gradient brushes
