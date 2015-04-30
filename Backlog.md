@@ -2,13 +2,7 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
-##### For the [Build](http://www.buildwindows.com) conference (actively being worked on as you read this):
-* Sandcastle package should not be restored when building win2d.sln
-* Should CanvasTextLayout constructor arguments be called "width, height" rather than "max width, max height"?
-* Weird interaction between CanvasTextFormat.LineSpacing and LineSpacingMethod
-* Is CanvasSwapChain.ResizeBuffers DPI parameter in the right order?
-
-##### Soon but after [Build](http://www.buildwindows.com):
+##### Upcoming, after [Build](http://www.buildwindows.com):
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
 * Multiple controls should share a single CanvasDevice
 * ExampleGallery should have example of creating and using a usercontrol that uses canvas (eg a graphing control)
