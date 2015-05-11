@@ -26,7 +26,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Add CanvasRenderTarget, CanvasSwapChain, and CanvasImageSource constructors that take a Size
 
 ##### Win10 UAP debt:
-* Project the new Threshold DImage effects
+* Project the new Win10 DImage effects
 * Support Win10 SoftwareBitmap
 * Support gradient meshes
 * Review Win10 D2D additions to see if there is anything else new we should expose
