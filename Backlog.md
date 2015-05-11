@@ -2,19 +2,40 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
-##### Upcoming, after [Build](http://www.buildwindows.com):
+##### Current sprint (actively being worked on as you read this):
+* CanvasAnimatedControl should skip Draw if the window is invisible (eg. app minimized)
+* Should StepTimer sleep or busy wait, if there are a lot of ticks left?
+* CanvasBitmap load/save functions (and anything else that directly uses D3D immediate context) need D3D level device access synchronisation
+* Rare crash in Microsoft.Graphics.Canvas.CanvasDrawingSession.Dispose
 * Publish samples separately from the product source (eg. MSDN Code Gallery?)
+* We should consider renaming the top-level 'tests' folder to 'demos' (or merging with 'samples'?)
+* Loading Win2D.81.sln into VS 2013 complains about wanting to retarget projects from 8.0 to 8.1
+* Add Simon's webcam demo (from //BUILD talk) to Example Gallery
+* Investigate whether we can make RunOnGameLoopAsync work with delegates that use await
+* Investigate why Divisor property of countNeighborsEffect in Game of Life is unnecessary on Win10
+* FontWeights is not accessible from arbitrary non-XAML threads
+
+##### Next:
 * Multiple controls should share a single CanvasDevice
 * ExampleGallery should have example of creating and using a usercontrol that uses canvas (eg a graphing control)
 * Controls should allow a specific CanvasDevice to be selected by the user
 * Easy way to turn on the debug layer when using CanvasControl or CanvasAnimatedControl
 * Should we enable the D3D debug layer when CanvasDebugLevel is set?
-* CanvasAnimatedControl should skip Draw if the window is invisible (eg. app minimized)
-* Should StepTimer sleep or busy wait, if there are a lot of ticks left?
-* CanvasBitmap load/save functions (and anything else that directly uses D3D immediate context) need D3D level device access synchronisation
 * CanvasImageBrush cannot set opacity before sourcerect when source is not bitmap
 * DrawImage destrect emulation has artifacts when sourcerect outside original image
+* Add CanvasRenderTarget, CanvasSwapChain, and CanvasImageSource constructors that take a Size
+
+##### Win10 UAP debt:
+* Project the new Threshold DImage effects
+* Support Win10 SoftwareBitmap
+* Support gradient meshes
+* Review Win10 D2D additions to see if there is anything else new we should expose
 * In a UAP project, XAML controls cannot be instantiated in designer
+* When adding a NuGet reference to Win2d - C# IDE fails to reference right metadata
+* Once DirectXTK ships a UAP NuGet package, enable D3D interop example for UAP
+* Win2D-Debug nuget package with default dependency behavior Lowest can pull in mismatched version of Win2D retail package, create non-compilable project
+* Port CoreWindowExample to UAP
+* Switch docs to have UAP as primary focus
 
 ##### Interop completeness and quality:
 * Polymorphic interop ICanvasImage from CanvasBitmap, CanvasEffect and CanvasCommandList
@@ -38,15 +59,20 @@ If you have feedback on the contents or ordering of this backlog, please create 
 ##### CanvasAnimatedControl improvements:
 * Revisit design of having input events not fire, or RunGameLoopThreadAsync work not run, if CanvasAnimatedControl is paused
 * Update Example Gallery game of life to use CanvasAnimatedControl
+* It is surprising that you cannot create GestureRecognizer for use with CanvasAnimatedControl from the CreateResources handler
 * CanvasAnimatedControl supports keyboard input
 * CanvasAnimatedControl supports scaler to render at non-display resolution
 * CanvasAnimatedControl resizing isn't synchronized with the UI thread
 * CanvasAnimatedControl.Size should be synchronized with the update/draw loop
+* It's too hard to maintain a rendertarget the same size as a CanvasAnimatedControl
 * CanvasAnimatedControl doesn't display the proper clear color in the VS XAML designer
 
 ##### Controls and drawing:
+* Support Windows.UI.Composition.ImageVisual
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
 * It should be easier to write robust code that doesn't use CanvasControl
+* Handle device lost from places other than Draw and CreateResources
+* Tool (or API?) for simulating device lost
 * CanvasCreateResourcesEventArgs should be activatable
 
 ##### Virtual surfaces:
@@ -61,6 +87,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 
 ##### Performance:
 * Read bitmap contents without memory allocation (GetPixelBytes overload that takes an IBuffer)
+* DrawText in perf demo hits TextLayout::SlowPath in DWrite, triples time spent in DoLayout vs. an equivalent Direct2D app
 * Make sure our fast path drawing methods are as fast as possible
 * Investigate optimizing exclusiveto interfaces to use static_cast rather than QI
 * Investigate performance glitch when changing Example Gallery custom fonts to draw everything as a single text layout
@@ -83,14 +110,14 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * API completeness: expose ID2D1MultiThread
 * Add exposure for ID2D1DeviceContext::SetTextRenderingParams, particularly for text outline mode
 * Ability to clone a CanvasTextFormat
+* CanvasBitmap.CreateFromDirect3D11Surface should infer alphamode = ignore if the format is B8G8R8X8
 * Consider adding CanvasStrokeStyle.Hairline (static property to create a hairline stroke style)
 
 ##### Samples and documentation
-* We should consider renaming the top-level 'tests' folder to 'demos' (or merging with 'samples'?)
-* Add D3D interop sample (using DirectXTK?) to Example Gallery
 * Add example to ExampleGallery showing how to use a render target to persist contents between frames
 * Blog post showing recommended way of creating a UserControl
 * Document that CopyPixelsFromBitmap cannot copy onto itself
+* Improve docs to make offscreen rendering more discoverable
 * Make it more obvious that you're not supposed to use ClearType on a transparent background
 * DPI Example XAML UI is wrong on WP 8.1 - IntermediateMode.None shows as "DPI" in the UI
 * Example Gallery thumbnail generator should use RunOnGameLoopThreadAsync
@@ -107,7 +134,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Automate the windows phone unit tests
 * Merge CsConsumer awesomeness into ExampleGallery, then retire CsConsumer
 * All our runtimeclasses should be tested for interface transitivity
-* Can't build a Win2D C# Windows Runtime Component: "Windows.Foundation.Point was found in multiple referenced winmd files"
 
 ##### Future ambitions, currently only vaguely understood:
 * Create custom imaging effects
@@ -116,6 +142,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Allow brush mapping mode? (github #49) - Support gradient brush RelativeToBoundingBox co-ordinate mode
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
 * Support saving CanvasBitmap with pixel formats other than 32bppPBGRA to disk
+* Inking
 * All DWrite functionality is available in WinRT
 * Ensure CanvasTextFormat exposes optical alignment and other IDWriteTextFormat1 functionality
 * CanvasTextFormat doesn't correctly handle UTF-32 trimming delimiters
