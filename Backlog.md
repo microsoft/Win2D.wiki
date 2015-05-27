@@ -3,27 +3,26 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* CanvasAnimatedControl should skip Draw if the window is invisible (eg. app minimized)
-* Should StepTimer sleep or busy wait, if there are a lot of ticks left?
-* CanvasBitmap load/save functions (and anything else that directly uses D3D immediate context) need D3D level device access synchronisation
-* Rare crash in Microsoft.Graphics.Canvas.CanvasDrawingSession.Dispose
-* Publish samples separately from the product source (eg. MSDN Code Gallery?)
-* We should consider renaming the top-level 'tests' folder to 'demos' (or merging with 'samples'?)
-* Loading Win2D.81.sln into VS 2013 complains about wanting to retarget projects from 8.0 to 8.1
-* Add Simon's webcam demo (from //BUILD talk) to Example Gallery
-* Investigate whether we can make RunOnGameLoopAsync work with delegates that use await
-* Investigate why Divisor property of countNeighborsEffect in Game of Life is unnecessary on Win10
-* FontWeights is not accessible from arbitrary non-XAML threads
-
-##### Next:
 * Multiple controls should share a single CanvasDevice
-* ExampleGallery should have example of creating and using a usercontrol that uses canvas (eg a graphing control)
-* Controls should allow a specific CanvasDevice to be selected by the user
-* Easy way to turn on the debug layer when using CanvasControl or CanvasAnimatedControl
-* Should we enable the D3D debug layer when CanvasDebugLevel is set?
+* Documentation on loading content outside of CreateResources
+* Rare crash in Microsoft.Graphics.Canvas.CanvasDrawingSession.Dispose
+* github #82 - calling add_CreateResources in designer causes AV in CheckIsOnUIThread
+* Loading Win2D.81.sln into VS 2013 complains about wanting to retarget projects from 8.0 to 8.1
+* CanvasAnimatedControl supports event based scenarios (revisit paused behavior)
+* It is surprising that you cannot create GestureRecognizer for use with CanvasAnimatedControl from the CreateResources handler
+* Documentation (+sample?) for keyboard input with CanvasAnimatedControl
+* Do we have the right default for CanvasTextAntialiasing? Chai says D2D defaults to ClearType, but Grayscale would actually be better.
+* Documentation on how to workaround XAML refcount cycles
+* Handle device lost from places other than Draw and CreateResources
+* UWP version of SimpleSample
+* Add CanvasRenderTarget, CanvasSwapChain, and CanvasImageSource constructors that take a Size
 * CanvasImageBrush cannot set opacity before sourcerect when source is not bitmap
 * DrawImage destrect emulation has artifacts when sourcerect outside original image
-* Add CanvasRenderTarget, CanvasSwapChain, and CanvasImageSource constructors that take a Size
+
+##### Next:
+* CanvasAnimatedControl: it should be easy to process input on another thread
+* Update Example Gallery game of life to use CanvasAnimatedControl
+* ExampleGallery should have example of creating and using a usercontrol that uses canvas (eg a graphing control)
 
 ##### Win10 UAP debt:
 * Project the new Win10 DImage effects
@@ -56,24 +55,20 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Add wrapper around ColorMatrixEffect to invert an image
 * Work through implications of effects in command lists
 
+##### Controls and drawing:
+* Support Windows.UI.Composition.ImageVisual
+* Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
+* CanvasControl and CanvasAnimatedControl support scaler to render at non-display resolution
+* It should be easier to write robust code that doesn't use CanvasControl
+* Controls should allow a specific CanvasDevice to be selected by the user
+* Easy way to turn on the debug layer when using CanvasControl or CanvasAnimatedControl
+* CanvasCreateResourcesEventArgs should be activatable
+
 ##### CanvasAnimatedControl improvements:
-* Revisit design of having input events not fire, or RunGameLoopThreadAsync work not run, if CanvasAnimatedControl is paused
-* Update Example Gallery game of life to use CanvasAnimatedControl
-* It is surprising that you cannot create GestureRecognizer for use with CanvasAnimatedControl from the CreateResources handler
-* CanvasAnimatedControl supports keyboard input
-* CanvasAnimatedControl supports scaler to render at non-display resolution
 * CanvasAnimatedControl resizing isn't synchronized with the UI thread
 * CanvasAnimatedControl.Size should be synchronized with the update/draw loop
 * It's too hard to maintain a rendertarget the same size as a CanvasAnimatedControl
 * CanvasAnimatedControl doesn't display the proper clear color in the VS XAML designer
-
-##### Controls and drawing:
-* Support Windows.UI.Composition.ImageVisual
-* Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
-* It should be easier to write robust code that doesn't use CanvasControl
-* Handle device lost from places other than Draw and CreateResources
-* Tool (or API?) for simulating device lost
-* CanvasCreateResourcesEventArgs should be activatable
 
 ##### Virtual surfaces:
 * Can draw to a virtual surface image source
@@ -115,15 +110,12 @@ If you have feedback on the contents or ordering of this backlog, please create 
 
 ##### Samples and documentation
 * Add example to ExampleGallery showing how to use a render target to persist contents between frames
-* Blog post showing recommended way of creating a UserControl
 * Document that CopyPixelsFromBitmap cannot copy onto itself
 * Improve docs to make offscreen rendering more discoverable
 * Make it more obvious that you're not supposed to use ClearType on a transparent background
 * DPI Example XAML UI is wrong on WP 8.1 - IntermediateMode.None shows as "DPI" in the UI
-* Example Gallery thumbnail generator should use RunOnGameLoopThreadAsync
 
 ##### Boring engineering infrastructure tasks:
-* Consume Win2D via nuget packages within Win2D.sln
 * Scrub docs to specify when a parameter is optional
 * Deferred drawing errors are reported in a helpful way (use unbatched surface image source?)
 * Hook into the D2D debug layer
@@ -134,8 +126,10 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Automate the windows phone unit tests
 * Merge CsConsumer awesomeness into ExampleGallery, then retire CsConsumer
 * All our runtimeclasses should be tested for interface transitivity
+* Should we enable the D3D debug layer when CanvasDebugLevel is set?
 
 ##### Future ambitions, currently only vaguely understood:
+* Tool (or API?) for simulating device lost
 * Create custom imaging effects
 * High performance 2D sprites
 * Support spritesheets
