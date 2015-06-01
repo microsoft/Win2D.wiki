@@ -4,6 +4,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 
 ##### Current sprint (actively being worked on as you read this):
 * Multiple controls should share a single CanvasDevice
+* App may assign a device to a control
 * Documentation on loading content outside of CreateResources
 * Rare crash in Microsoft.Graphics.Canvas.CanvasDrawingSession.Dispose
 * github #82 - calling add_CreateResources in designer causes AV in CheckIsOnUIThread
