@@ -6,19 +6,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Multiple controls should share a single CanvasDevice
 * App may assign a device to a control
 * Documentation on loading content outside of CreateResources
-* Rare crash in Microsoft.Graphics.Canvas.CanvasDrawingSession.Dispose
-* github #82 - calling add_CreateResources in designer causes AV in CheckIsOnUIThread
-* Loading Win2D.81.sln into VS 2013 complains about wanting to retarget projects from 8.0 to 8.1
-* CanvasAnimatedControl supports event based scenarios (revisit paused behavior)
 * It is surprising that you cannot create GestureRecognizer for use with CanvasAnimatedControl from the CreateResources handler
-* Documentation (+sample?) for keyboard input with CanvasAnimatedControl
-* Do we have the right default for CanvasTextAntialiasing? Chai says D2D defaults to ClearType, but Grayscale would actually be better.
-* Documentation on how to workaround XAML refcount cycles
-* Handle device lost from places other than Draw and CreateResources
-* UWP version of SimpleSample
-* Add CanvasRenderTarget, CanvasSwapChain, and CanvasImageSource constructors that take a Size
-* CanvasImageBrush cannot set opacity before sourcerect when source is not bitmap
-* DrawImage destrect emulation has artifacts when sourcerect outside original image
 
 ##### Next:
 * CanvasAnimatedControl: it should be easy to process input on another thread
