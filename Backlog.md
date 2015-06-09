@@ -4,25 +4,35 @@ If you have feedback on the contents or ordering of this backlog, please create 
 
 ##### Current sprint (actively being worked on as you read this):
 * Multiple controls should share a single CanvasDevice
-* App may assign a device to a control
-* Documentation on loading content outside of CreateResources
-* It is surprising that you cannot create GestureRecognizer for use with CanvasAnimatedControl from the CreateResources handler
+* CanvasAnimatedControl supports event based scenarios (revisit paused behavior)
+* Handle device lost from places other than Draw and CreateResources
+* CanvasAnimatedControl: it should be easy to process input on another thread
+* AnimatedControl's Pointer / Tapped events don't seem to ever get fired
+* ExampleGallery (8.1 version as well as UAP version) on Win10 reports all examples as leaking
+* Merge CanvasHardwareAcceleration::Auto and CanvasHardwareAcceleration::On
+* New mechanism for specifying debug level
+* Gallery app crashes with screen rotation on Win10 build 10122 (github #88)
+* Add device locks around DXGI calls
+* Add overview docs about how DPI works in Win2D
+* Doc request: better docs for ConvolveMatrixEffect.PreserveAlpha (github #96)
+* Doc request: docs for CompositeEffect explain AlphaBlendingMode, and negatives / pixelformats (github #97)
+* We should document what formats are supported for bitmaps and rendertargets
+* ExampleGallery should have example of creating and using a usercontrol that uses canvas (eg a graphing control)
+* Game of Life - pointer clicks don't match up correctly to which cell is updated
 
 ##### Next:
-* CanvasAnimatedControl: it should be easy to process input on another thread
-* Update Example Gallery game of life to use CanvasAnimatedControl
-* ExampleGallery should have example of creating and using a usercontrol that uses canvas (eg a graphing control)
+* Update to VS 2015 RTM (once available)
+* When adding a NuGet reference to Win2d - C# IDE fails to reference right metadata
+* In a UAP project, XAML controls cannot be instantiated in designer
+* Project the new Win10 DImage effects
+* Camera Effect demo's layout needs to be tweaked for small screens
 
 ##### Win10 UAP debt:
-* Project the new Win10 DImage effects
 * Support Win10 SoftwareBitmap
 * Support gradient meshes
 * Review Win10 D2D additions to see if there is anything else new we should expose
-* In a UAP project, XAML controls cannot be instantiated in designer
-* When adding a NuGet reference to Win2d - C# IDE fails to reference right metadata
 * Once DirectXTK ships a UAP NuGet package, enable D3D interop example for UAP
 * Win2D-Debug nuget package with default dependency behavior Lowest can pull in mismatched version of Win2D retail package, create non-compilable project
-* Port CoreWindowExample to UAP
 * Switch docs to have UAP as primary focus
 
 ##### Interop completeness and quality:
@@ -48,9 +58,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Support Windows.UI.Composition.ImageVisual
 * Drawing sessions are efficiently created and managed (DeviceContext pooling etc.) and do not leak state across different drawing sessions
 * CanvasControl and CanvasAnimatedControl support scaler to render at non-display resolution
-* It should be easier to write robust code that doesn't use CanvasControl
-* Controls should allow a specific CanvasDevice to be selected by the user
-* Easy way to turn on the debug layer when using CanvasControl or CanvasAnimatedControl
+* CanvasControl.Invalidate overload that takes a region to invalidate (github #98)
 * CanvasCreateResourcesEventArgs should be activatable
 
 ##### CanvasAnimatedControl improvements:
@@ -103,17 +111,18 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Improve docs to make offscreen rendering more discoverable
 * Make it more obvious that you're not supposed to use ClearType on a transparent background
 * DPI Example XAML UI is wrong on WP 8.1 - IntermediateMode.None shows as "DPI" in the UI
+* Documentation on loading content outside of CreateResources using CanvasAnimatedControl
+* Documentation about loading content outside of CreateResources should be more visible than in the CreateResources method documentation
 
 ##### Boring engineering infrastructure tasks:
 * Scrub docs to specify when a parameter is optional
 * Deferred drawing errors are reported in a helpful way (use unbatched surface image source?)
 * Hook into the D2D debug layer
 * Find way to share test helpers.h code between test.internal and test.external
-* Rationalize namespaces
+* Rationalize C++ implementation namespaces
 * It is too difficult to run the Windows Store style tests on a fresh box
 * Remove checked in PFX files
 * Automate the windows phone unit tests
-* Merge CsConsumer awesomeness into ExampleGallery, then retire CsConsumer
 * All our runtimeclasses should be tested for interface transitivity
 * Should we enable the D3D debug layer when CanvasDebugLevel is set?
 
@@ -129,6 +138,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * All DWrite functionality is available in WinRT
 * Ensure CanvasTextFormat exposes optical alignment and other IDWriteTextFormat1 functionality
 * CanvasTextFormat doesn't correctly handle UTF-32 trimming delimiters
+* Should the text trimming sign have a better default than nothing? (github #100)
 * Expose DWrite built-in ellipsis trimming sign
 * Expose general (non-ellipsis) DWrite trimming signs
 * Get the contours of glyphs
