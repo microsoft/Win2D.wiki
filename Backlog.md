@@ -3,42 +3,32 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Switch to MIT license
-* Make Example Gallery custom thumbnail rendering less obtrusive (move ICustomThumbnailSource implementations into infrastructure folder?)
-* Update all Example Gallery content to take proper advantage of device sharing and device lost handling
-* Improve docs to make offscreen rendering more discoverable
-* Improve docs on how to draw without a XAML control
-* Document that CopyPixelsFromBitmap cannot copy onto itself
-* Make it more obvious that you're not supposed to use ClearType on a transparent background
-* Scrub docs to specify when a parameter is optional (when null is valid)
-* Track VS 2013 Update 5 builds, and push on any blocking issues
-* Track VS 2015 RTM builds, and push on any blocking issues
-
-##### VS 2015 RTM:
 * Update to VS 2015 RTM (merge vs2015rtm branch to master)
-* When adding a NuGet reference to Win2d - C# IDE fails to reference right metadata
-* In a UAP project, XAML controls cannot be instantiated in designer
+* Remove workaround that removes reference to platform.winmd for VCLibs v14 in Win2D-managed.targets
+* When VS2013 Update 5 ships, merge vs2013u5rtm branch to master and check everything still works
 * When we have a VS build with DevDiv:1029064 resolved remove workaround in Win2D.cpp.targets
+* Add dummy assembly that references numerics to work around .NET Native release mode build break
+* When Windows 10 ships, undo obsolete workarounds (merge win10rtm branch to master)
+* ExampleGallery.BackgroundTask.uap project defines both x86 and Win32 targets
+* Update docs/readme to reflect v1 status, new NuGet package structure, and VS 2015 RTM
 
 ### Release Win2D V1
 
+##### vNext design / investigations:
+* Review Win10 D2D additions to see if there is anything else new we should expose
+* Understand inking - is there anything Win2D should do here?
+* Custom imaging effects
+
 ##### Repay debts:
-* When Windows 10 ships, undo obsolete workarounds (merge win10rtm branch to master)
-* When VS2013 Update 5 ships, merge vs2013u5rtm branch to master and check everything still works
+* Remove deprecated Win2D package once we've shipped it
 * When DirectXTK ships a UAP NuGet package, enable D3D interop example for UAP
 * Ensure Win2D types are threadsafe where appropriate
+* Remove workaround for intellisense xml (devdiv:1200085)
 * Switch docs to have UAP as primary focus
-
-##### Get started on potentially lengthy design tasks:
-* Understand VSiS usage and purpose - do we need this in Win2D?
-* Custom imaging effects
-* Should we add higher level effect helpers? (eg. ColorMatrixEffect wrapper to modify alpha)
-* Understand inking - is there anything Win2D should do here?
 
 ##### Expose new Win10 features:
 * Support Win10 SoftwareBitmap
 * Support gradient meshes
-* Review Win10 D2D additions to see if there is anything else new we should expose
 
 ##### Interop completeness and quality:
 * Polymorphic interop ICanvasImage from CanvasBitmap, CanvasEffect and CanvasCommandList
@@ -62,11 +52,16 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * It's too hard to maintain a rendertarget the same size as a CanvasAnimatedControl
 * CanvasAnimatedControl.Size should be synchronized with the update/draw loop
 * CanvasAnimatedControl doesn't display the proper clear color in the VS XAML designer
+* XAML Loaded vs. Unloaded events aren't reliably sequenced
 
 ##### Support Windows.UI.Composition:
 * Draw to Windows.UI.Composition swapchains
 * Draw to Windows.UI.Composition image visuals
 * Higher level controls (eg. game loop) to simplify using Win2D + composition?
+
+##### Sprites:
+* High performance 2D sprites
+* Support spritesheets (sample code?)
 
 ##### Richer text support:
 * Investigate all DWrite functionality and decide what to expose in Win2D
@@ -103,9 +98,11 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Consider adding CanvasStrokeStyle.Hairline (static property to create a hairline stroke style)
 * Work through implications of effects in command lists
 
-##### Sprites:
-* High performance 2D sprites
-* Support spritesheets (sample code?)
+##### Docs & samples:
+* Doc describing potential sampling issues when drawing abutting rects?
+* Video demo in ExampleGallery crashes if device doesn't have internet connection
+* Doc for TargetElapsedTime leaves you asking what units it's in
+* Camera effects demo layout needs to be tweak for wide screens (the bottom of the image is cropped otherwise)
 
 ##### Performance:
 * Do profiling!
@@ -119,5 +116,5 @@ If you have feedback on the contents or ordering of this backlog, please create 
 
 ##### Boring engineering infrastructure tasks:
 * Verify that our GetResults methods won't return failures that should actually be reported via the completion handler
+* Use the RaiseException trick to give the game loop thread a human readable name
 * Remove checked in PFX files
-* CameraEffectsSample can not generate thumbnail on machine that doesn't have a camera
