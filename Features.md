@@ -5,7 +5,7 @@ The main things we have implemented in Win2D so far are:
 - Supports Windows 10, Windows 8.1, and Windows Phone 8.1
 
 ##### Immediate mode 2D graphics rendering with GPU acceleration
-- Implemented as layer on top of Direct2D, DirectImage, and DirectWrite
+- Implemented as a layer on top of Direct2D, DirectImage, and DirectWrite
 - Interop to and from underlying types, so you can mix & match Win2D with native D2D
 
 ##### Bitmap graphics
