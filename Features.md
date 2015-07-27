@@ -1,7 +1,5 @@
 The main things we have implemented in Win2D so far are:
 
----
-
 ##### Easy-to-use Windows Runtime API
 - Available from .NET and C++
 - Supports Windows 10, Windows 8.1, and Windows Phone 8.1
