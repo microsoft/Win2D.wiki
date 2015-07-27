@@ -1,21 +1,42 @@
 The main things we have implemented in Win2D so far are:
 
-* Primitive drawing functions (line, rect, circle, etc.)
-* Solid color, image, and gradient brushes
-* Stroke styles (dotted, dashed)
-* Text drawing and layouts
-* Bitmap loading, drawing, and saving
-* Render to texture
-* Draw and manipulate arbitrarily complex geometric shapes (union, intersect, compute point on path, etc.)
-* Image processing effects (blur, color adjustments, blend, etc.)
-* Opacity masks
-* Use layers to modify opacity or clip a group of drawing operations
-* Draw to a surface image source or swapchain (hosted inside XAML or CoreWindow)
-* XAML canvas control for simple initialization
-* XAML animated control provides game loop programming model
-* Vector and matrix math library
-* NuGet packages make it easy to add Win2D to your project
-* API reference documentation
-* Interop to and from underlying native types (mix & match Win2D with native D2D)
+##### Easy-to-use Windows Runtime API
+- Available from .NET and C++
+- Supports the Universal Windows Platform (Windows 10), Windows 8.1, and Windows Phone 8.1
+
+##### Immediate mode 2D graphics rendering with GPU acceleration
+- Implemented as layer on top of Direct2D, DirectImage, and DirectWrite
+- Interop to and from the underlying types, so you can mix & match Win2D with native D2D
+
+##### Bitmap graphics
+- Load, save, and draw bitmap images
+- Render to texture
+- Use bitmaps as opacity masks
+
+##### Vector graphics
+- Draw primitive shapes (lines, rectangles, circles, etc.) or arbitrarily complex geometry
+- Fill shapes using solid colors, image brushes, or linear and radial gradients
+- Draw lines of any width with flexible stroke styles (dotted, dashed, etc.)
+- High quality antialiasing
+- Rich geometry manipulation (union, intersect, compute point on path, tessellate, etc.)
+- Clip drawing to arbitrary geometric regions
+- Capture drawing operations in command lists for later replay
+
+##### Powerful image processing effects
+- Blurs
+- Blends
+- Color adjustments (brightness, contrast, exposure, highlights & shadows, etc.)
+- Filters (convolve, edge detection, emboss, sharpen)
+- Lighting
+- And many more!
+
+##### Text
+- Fully internationalized Unicode text rendering
+- Text layouts can be drawn, measured, or hit-tested against
+
+##### XAML integration
+- CanvasControl make it easy to get up and running, but can also create advanced things like owner-draw XAML controls
+- CanvasAnimatedControl provides a game loop programming model with Update and Draw events
+- For those who prefer to bypass XAML, Win2D can also draw directly to a CoreWindow
 
 Check out the [product backlog](Backlog) to see what we plan to work on next.
