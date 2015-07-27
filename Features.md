@@ -1,5 +1,7 @@
 The main things we have implemented in Win2D so far are:
 
+---
+
 ##### Easy-to-use Windows Runtime API
 - Available from .NET and C++
 - Supports Windows 10, Windows 8.1, and Windows Phone 8.1
@@ -39,5 +41,7 @@ The main things we have implemented in Win2D so far are:
 - Can also create advanced things like owner-draw XAML controls
 - CanvasAnimatedControl provides Update/Draw game loop programming model
 - For those who prefer to bypass XAML, can also draw directly to a CoreWindow
+
+---
 
 Check out the [product backlog](Backlog) to see what we plan to work on next.
