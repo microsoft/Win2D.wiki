@@ -28,7 +28,7 @@ The main things we have implemented in Win2D so far are:
 - Color adjustments (brightness, contrast, exposure, highlights & shadows, etc.)
 - Filters (convolve, edge detection, emboss, sharpen)
 - Lighting
-- And many more!
+- And many more...
 
 ##### Text
 - Fully internationalized Unicode text rendering
