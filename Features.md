@@ -6,7 +6,7 @@ The main things we have implemented in Win2D so far are:
 
 ##### Immediate mode 2D graphics rendering with GPU acceleration
 - Implemented as layer on top of Direct2D, DirectImage, and DirectWrite
-- Interop to and from the underlying types, so you can mix & match Win2D with native D2D
+- Interop to and from underlying types, so you can mix & match Win2D with native D2D
 
 ##### Bitmap graphics
 - Load, save, and draw bitmap images
@@ -35,8 +35,9 @@ The main things we have implemented in Win2D so far are:
 - Text layouts can be drawn, measured, or hit-tested against
 
 ##### XAML integration
-- CanvasControl make it easy to get up and running, but can also create advanced things like owner-draw XAML controls
-- CanvasAnimatedControl provides a game loop programming model with Update and Draw events
-- For those who prefer to bypass XAML, Win2D can also draw directly to a CoreWindow
+- CanvasControl make it easy to get up and running
+- Can also create advanced things like owner-draw XAML controls
+- CanvasAnimatedControl provides Update/Draw game loop programming model
+- For those who prefer to bypass XAML, can also draw directly to a CoreWindow
 
 Check out the [product backlog](Backlog) to see what we plan to work on next.
