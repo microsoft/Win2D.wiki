@@ -2,18 +2,6 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
-##### Current sprint (actively being worked on as you read this):
-* Update to VS 2015 RTM (merge vs2015rtm branch to master)
-* Remove workaround that removes reference to platform.winmd for VCLibs v14 in Win2D-managed.targets
-* When VS2013 Update 5 ships, merge vs2013u5rtm branch to master and check everything still works
-* When we have a VS build with DevDiv:1029064 resolved remove workaround in Win2D.cpp.targets
-* Add dummy assembly that references numerics to work around .NET Native release mode build break
-* When Windows 10 ships, undo obsolete workarounds (merge win10rtm branch to master)
-* ExampleGallery.BackgroundTask.uap project defines both x86 and Win32 targets
-* Update docs/readme to reflect v1 status, new NuGet package structure, and VS 2015 RTM
-
-### Release Win2D V1
-
 ##### vNext design / investigations:
 * Review Win10 D2D additions to see if there is anything else new we should expose
 * Understand inking - is there anything Win2D should do here?
@@ -24,6 +12,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * When DirectXTK ships a UAP NuGet package, enable D3D interop example for UAP
 * Ensure Win2D types are threadsafe where appropriate
 * Remove workaround for intellisense xml (devdiv:1200085)
+* Remove the Workaround1200257 assembly when DevDiv:1200257 is fixed
 * Switch docs to have UAP as primary focus
 
 ##### Expose new Win10 features:
