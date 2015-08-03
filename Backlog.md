@@ -2,43 +2,41 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
-##### vNext design / investigations:
-* Review Win10 D2D additions to see if there is anything else new we should expose
-* Understand inking - is there anything Win2D should do here?
-* Custom imaging effects
-
-##### Repay debts:
-* Remove deprecated Win2D package once we've shipped it
-* When DirectXTK ships a UAP NuGet package, enable D3D interop example for UAP
-* Ensure Win2D types are threadsafe where appropriate
-* Remove workaround for intellisense xml (devdiv:1200085)
-* Remove the Workaround1200257 assembly when DevDiv:1200257 is fixed
-* Switch docs to have UAP as primary focus
-
-##### Expose new Win10 features:
+##### Current sprint (actively being worked on as you read this):
 * Support Win10 SoftwareBitmap
+* Can draw to a virtual surface image source
+* XAML virtual canvas control
+* CanvasControl.Invalidate overload that takes a region to invalidate (github #98)
 * Support gradient meshes
-
-##### Interop completeness and quality:
+* Use ID2D1Device2::GetDxgiDevice to optimize DefaultDeviceResourceCreationAdapter::GetDxgiDevice
+* CanvasControl and CanvasAnimatedControl support scaler to render at non-display resolution
+* CanvasCreateResourcesEventArgs should be activatable
+* Guidance requested for properly testing CreateResources implementation in lost device scenario (github #121)
+* Unify docs for Win10-only types- ink and composition APIs
+* Make the doc tool understand tags, propogate tag properties from classes to class members
+* New interop system for Win2D <-> native D2D
 * Polymorphic interop ICanvasImage from CanvasBitmap, CanvasEffect and CanvasCommandList
 * Allow brushes to have polymorphic interop
-* It'd be great if CanvasTextLayout wasn't a device dependent resource (currently it is, but only for interop reasons)
 * Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
-* Evaluate interop behavior of CanvasTextFormat once we have some more experience with using it
-* CanvasTextFormat interop falls down if you modify the dwrite object and then try and set the Win2D properties back to the same value
+
+##### Interop completeness and quality:
 * Update docs to indicate interop type when it's not clear
 * ResourceTracker.h should use strings.h rather than embedding error message literal
 * Revisit ICanvasBitmapResourceCreationAdapter's interface and implementation
 * GetOrCreate() should fail at compile-time based on whether or not the wrapper needs a device
 * Interop - find some way to make it hard to accidentally call Make<Foo>(...) rather than fooManager->Create(...)
+* It'd be great if CanvasTextLayout wasn't a device dependent resource (currently it is, but only for interop reasons)
+* Evaluate interop behavior of CanvasTextFormat once we have some more experience with using it
+* CanvasTextFormat interop falls down if you modify the dwrite object and then try and set the Win2D properties back to the same value
+
+##### Repay debts:
+* Ensure Win2D types are threadsafe where appropriate
+* Synchronization when drying ink to swapchain
+* Remove workaround for intellisense xml (devdiv:1200085)
+* Remove the Workaround1200257 assembly when DevDiv:1200257 is fixed
+* Switch docs to have UAP as primary focus
 
 ##### Controls:
-* Can draw to a virtual surface image source
-* XAML virtual canvas control
-* CanvasControl and CanvasAnimatedControl support scaler to render at non-display resolution
-* CanvasControl.Invalidate overload that takes a region to invalidate (github #98)
-* CanvasCreateResourcesEventArgs should be activatable
-* It's too hard to maintain a rendertarget the same size as a CanvasAnimatedControl
 * CanvasAnimatedControl.Size should be synchronized with the update/draw loop
 * CanvasAnimatedControl doesn't display the proper clear color in the VS XAML designer
 * XAML Loaded vs. Unloaded events aren't reliably sequenced
@@ -61,37 +59,47 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Should the text trimming sign have a better default than nothing? (github #100)
 * Get the contours of glyphs
 * Sample or documentation showing how to calculate the default line spacing (github #111)
+* Expose text layout GetLineMetrics and GetClusterMetrics
+* Expose ID2D1DeviceContext::SetTextRenderingParams, particularly for text outline mode
 
 ##### API completeness:
+* Custom imaging effects
 * Printing
 * Project ColorManagementEffect
 * Project LookupTable3DEffect
 * Project HistogramEffect (special case as it doesn't produce a regular image output)
 * Project YCbCrEffect?
+* Support ID2D1ImageSource
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
 * CanvasBitmap.CreateFromDirect3D11Surface should infer alphamode = ignore if the format is B8G8R8X8
 * Support saving CanvasBitmap with pixel formats other than 32bppPBGRA to disk
 * Expose SetRenderingControls (buffer precision and tile size)
 * Expose DrawingStateBlock
-* Expose text layout GetLineMetrics and GetClusterMetrics
 * Expose effect configuration properties (D2D1_PROPERTY_CACHED, D2D1_PROPERTY_PRECISION)
 * Expose effect dirty rect tracking (GetEffectInvalidRectangles, GetEffectRequiredInputRectangles, InvalidateEffectInputRectangle)
 * Expose caps queries (ID2D1DeviceContext::IsBufferPrecisionSupported+IsDxgiFormatSupported, ID2D1RenderTarget::IsSupported)
 * Expose Device.RenderingPriority
 * Expose Device.ClearResources
 * Expose Device.MaximumTextureMemory
-* Expose ID2D1RenderTarget::Flush?
+* Expose ID2D1RenderTarget::Flush and ID2D1Device2::FlushDeviceContexts?
 * Expose ID2D1MultiThread?
-* Expose ID2D1DeviceContext::SetTextRenderingParams, particularly for text outline mode
+* Work through implications of effects in command lists
+
+##### Developer conveniences:
+* Add default overload for CanvasDevice.SharedDevice() 
+* CanvasImageSource.CreateDrawingSession on non-UI thread generates unhelpful error
+* It's too hard to maintain a rendertarget the same size as a CanvasAnimatedControl
+* Poor exception message when canvas size is too large (github #122)
 * Ability to clone a CanvasTextFormat
 * Consider adding CanvasStrokeStyle.Hairline (static property to create a hairline stroke style)
-* Work through implications of effects in command lists
 
 ##### Docs & samples:
 * Doc describing potential sampling issues when drawing abutting rects?
 * Video demo in ExampleGallery crashes if device doesn't have internet connection
 * Doc for TargetElapsedTime leaves you asking what units it's in
 * Camera effects demo layout needs to be tweak for wide screens (the bottom of the image is cropped otherwise)
+* exportsample should put RuntimeDirective.rd.xml only into the projects that reference it
+* exportsample should not put UAP-specific TargetPlatformVersion style properties into non-UAP projects
 
 ##### Performance:
 * Do profiling!
