@@ -21,6 +21,7 @@ The main things we have implemented in Win2D so far are:
 - Rich geometry manipulation (union, intersect, compute point on path, tessellate, etc.)
 - Clip drawing to arbitrary geometric regions
 - Capture drawing operations in command lists for later replay
+- Rasterize ink strokes (from a stylus)
 
 ##### Powerful image processing effects
 - Blurs
@@ -38,6 +39,7 @@ The main things we have implemented in Win2D so far are:
 - CanvasControl make it easy to get up and running
 - Can also create advanced things like owner-draw XAML controls
 - CanvasAnimatedControl provides Update/Draw game loop programming model
+- CanvasVirtualControl for drawing to very large virtualized surfaces
 - For those who prefer to bypass XAML, can also draw directly to a CoreWindow
 
 ---
