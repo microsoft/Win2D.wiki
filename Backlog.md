@@ -3,24 +3,33 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Investigate all DWrite functionality and decide what to expose in Win2D
-* Ensure Win2D types are threadsafe where appropriate
-* Review threadsafety of calls from BaseControl into m_recreatableDeviceManager (eg IsReadyToDraw) and m_currentRenderTarget
-* Review whether some CreateDeviceContext calls should be replaced with ResourceCreationDeviceContext
+* There's a way to get a moral equivalent of DWRITE_FONT_METRICS
+* Get the contours of glyphs in the form of geometry
+* Sample or documentation showing how to calculate the default line spacing (github #111)
 * Printing
-* New interop system for Win2D <-> native D2D
-* Polymorphic interop ICanvasImage from CanvasBitmap and CanvasCommandList
-* Allow brushes to have polymorphic interop
-* Evaluate interop behavior of CanvasTextFormat once we have some more experience with using it
-* CanvasTextFormat interop falls down if you modify the dwrite object and then try and set the Win2D properties back to the same value
+* Draw to Windows.UI.Composition image visuals
 * Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
-* Update docs to indicate interop type when it's not clear
+* Custom imaging effects
+* smoke.cmd doesn't output any summary results
+
+##### Richer text support:
+* Expose ID2D1DeviceContext::SetTextRenderingParams, particularly for text outline mode
+* Ensure CanvasTextFormat exposes optical alignment and other IDWriteTextFormat1 functionality
+* Expose DWrite built-in ellipsis trimming sign
+* Expose general (non-ellipsis) DWrite trimming signs
+* Should the text trimming sign have a better default than nothing? (github #100)
+* Expose text layout GetLineMetrics and GetClusterMetrics
+* CanvasTextFormat doesn't correctly handle UTF-32 trimming delimiters
+
+##### Support Windows.UI.Composition:
+* Draw to Windows.UI.Composition swapchains
+* Higher level controls (eg. game loop) to simplify using Win2D + composition?
 
 ##### API completeness:
 * Expose ID2D1RenderTarget::Flush and ID2D1Device2::FlushDeviceContexts
 * Expose ID2D1MultiThread
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
-* Custom imaging effects
+* Should be able to GetOrCreate from any ID2D1Effect instance to something that I can set as an effect source or pass to DrawImage
 * Support ID2D1ImageSource
 * Provide InkStroke -> CanvasGeometry conversion path
 * Expose caps queries (ID2D1DeviceContext::IsBufferPrecisionSupported+IsDxgiFormatSupported, ID2D1RenderTarget::IsSupported)
@@ -35,25 +44,9 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Project ColorManagementEffect
 * Support saving CanvasBitmap with pixel formats other than 32bppPBGRA to disk
 
-##### Richer text support:
-* Ensure CanvasTextFormat exposes optical alignment and other IDWriteTextFormat1 functionality
-* CanvasTextFormat doesn't correctly handle UTF-32 trimming delimiters
-* Expose DWrite built-in ellipsis trimming sign
-* Expose general (non-ellipsis) DWrite trimming signs
-* Should the text trimming sign have a better default than nothing? (github #100)
-* Get the contours of glyphs
-* Sample or documentation showing how to calculate the default line spacing (github #111)
-* Expose text layout GetLineMetrics and GetClusterMetrics
-* Expose ID2D1DeviceContext::SetTextRenderingParams, particularly for text outline mode
-
 ##### Sprites:
 * High performance 2D sprites
 * Support spritesheets (sample code?)
-
-##### Support Windows.UI.Composition:
-* Draw to Windows.UI.Composition swapchains
-* Draw to Windows.UI.Composition image visuals
-* Higher level controls (eg. game loop) to simplify using Win2D + composition?
 
 ##### Controls:
 * Validate virtual image source multithreaded rendering design
@@ -96,9 +89,20 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * DrawText in perf demo hits TextLayout::SlowPath in DWrite, triples time spent in DoLayout vs. an equivalent Direct2D app
 * CanvasBitmap.CopyPixelsFromBitmap should support copying between bitmaps of different devices
 * Investigate performance glitch when changing Example Gallery custom fonts to draw everything as a single text layout
-* Consider making ImageBrush lazily create underlying D2D brushes
+
+##### Text completeness:
+* Add typography options
+* Expose PANOSE properties
+* Make it possible to do word art
+* Add custom inline objects (not just brushes)
+* Expose a way to get custom layouts
+* Add a way to retrieve text analysis results, outside of custom layout
+* You can query a text layout for whether a particular range uses a font fallback
+* Expose a way to enumerate fonts and associate them with text formats
+* Enable font streaming
 
 ##### Boring engineering infrastructure tasks:
+* Get consistent about threading/marshaling_behavior metadata on our runtimeclasses
 * Verify that our GetResults methods won't return failures that should actually be reported via the completion handler
 * Use the RaiseException trick to give the game loop thread a human readable name
 * Remove checked in PFX files
