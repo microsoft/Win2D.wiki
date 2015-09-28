@@ -3,22 +3,28 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* There's a way to get a moral equivalent of DWRITE_FONT_METRICS
-* Get the contours of glyphs in the form of geometry
-* Sample or documentation showing how to calculate the default line spacing (github #111)
-* Printing
+* Crash on Resume in VirtualControlExample (github #163)
+* Crash when 3D transform is behind camera (github #164)
+* DrawingSession needs to account for unit mode when calculating offset to apply to surface image sources (GitHub# 160)
+* Example Gallery font selection demo should sort the list
 * Draw to Windows.UI.Composition image visuals
-* Hook up interop for image effect types (convert back and forth between WinRT and underlying D2D types)
-* Custom imaging effects
-* smoke.cmd doesn't output any summary results
-
-##### Richer text support:
+* Calling Close on an already-closed command list appears to put D2D into a permenant error state, breaking our swallow-the-error behavior
 * Expose ID2D1DeviceContext::SetTextRenderingParams, particularly for text outline mode
 * Ensure CanvasTextFormat exposes optical alignment and other IDWriteTextFormat1 functionality
 * Expose DWrite built-in ellipsis trimming sign
 * Expose general (non-ellipsis) DWrite trimming signs
 * Should the text trimming sign have a better default than nothing? (github #100)
+* Shawn's new CanvasEffect_InteropChangesInput_IsBidirectional test doesn't work if using command lists instead of rendertargets as inputs
+* Custom image effects - with 1:1 input/output mapping
+* Custom image effects - with arbitrary input/output mapping
+* Custom image effects - constant getters and reflection
+
+##### Richer text support:
 * Expose text layout GetLineMetrics and GetClusterMetrics
+* Expose a way to enumerate fonts and associate them with text formats
+* There's a way to get a moral equivalent of DWRITE_FONT_METRICS
+* Sample or documentation showing how to calculate the default line spacing (github #111)
+* DrawGlyphRun and custom text renderers
 * CanvasTextFormat doesn't correctly handle UTF-32 trimming delimiters
 
 ##### Support Windows.UI.Composition:
@@ -30,7 +36,8 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Expose ID2D1MultiThread
 * Draw using floating point high precision color values (unlike WinRT color which is only 8 bit per channel)
 * Should be able to GetOrCreate from any ID2D1Effect instance to something that I can set as an effect source or pass to DrawImage
-* Support ID2D1ImageSource
+* Support ID2D1ImageSource for loading and drawing greater-than-max-texture-size images
+* Support IWICImageEncoder for saving out greater-than-max-texture-size images
 * Provide InkStroke -> CanvasGeometry conversion path
 * Expose caps queries (ID2D1DeviceContext::IsBufferPrecisionSupported+IsDxgiFormatSupported, ID2D1RenderTarget::IsSupported)
 * Expose SetRenderingControls (buffer precision and tile size)
@@ -56,7 +63,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * XAML Loaded vs. Unloaded events aren't reliably sequenced
 
 ##### Repay debts:
-* Switch to RTM nuget.exe v3 (once released)
 * Synchronization when drying ink to swapchain
 * Remove workaround for intellisense xml (devdiv:1200085)
 * Switch docs to have UAP as primary focus
@@ -72,7 +78,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 
 ##### Docs & samples:
 * Demo for deep zooming with CanvasVirtualControl and ScrollViewer
-* Decide what to do about CanvasCacheGeometry clipping at >524287 (doc change?)
 * Doc describing potential sampling issues when drawing abutting rects?
 * Video demo in ExampleGallery crashes if device doesn't have internet connection
 * DPI Example should have CanvasVirtualControl in it
@@ -86,6 +91,7 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Instrumentation to enable performance investigations (eg d3d debug markers or etw)
 * Read bitmap contents without memory allocation (GetPixelBytes overload that takes an IBuffer)
 * Support DXT block compressed data in Win2D
+* Investigate perf glitch in CustomFont demo
 * DrawText in perf demo hits TextLayout::SlowPath in DWrite, triples time spent in DoLayout vs. an equivalent Direct2D app
 * CanvasBitmap.CopyPixelsFromBitmap should support copying between bitmaps of different devices
 * Investigate performance glitch when changing Example Gallery custom fonts to draw everything as a single text layout
@@ -98,10 +104,10 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Expose a way to get custom layouts
 * Add a way to retrieve text analysis results, outside of custom layout
 * You can query a text layout for whether a particular range uses a font fallback
-* Expose a way to enumerate fonts and associate them with text formats
 * Enable font streaming
 
 ##### Boring engineering infrastructure tasks:
+* Try running Example Gallery (and test.external?) with the D2D debug layer enabled
 * Get consistent about threading/marshaling_behavior metadata on our runtimeclasses
 * Verify that our GetResults methods won't return failures that should actually be reported via the completion handler
 * Use the RaiseException trick to give the game loop thread a human readable name
