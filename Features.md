@@ -34,13 +34,15 @@ The main things we have implemented in Win2D so far are:
 ##### Text
 - Fully internationalized Unicode text rendering
 - Text layouts can be drawn, measured, or hit-tested against
+- Convert text outlines to geometry
 
-##### XAML integration
-- CanvasControl make it easy to get up and running
+##### UI integration
+- XAML CanvasControl make it easy to get up and running
 - Can also create advanced things like owner-draw XAML controls
-- CanvasAnimatedControl provides Update/Draw game loop programming model
-- CanvasVirtualControl for drawing to very large virtualized surfaces
+- XAML CanvasAnimatedControl provides Update/Draw game loop programming model
+- XAML CanvasVirtualControl for drawing to very large virtualized surfaces
 - For those who prefer to bypass XAML, can also draw directly to a CoreWindow
+- Printing
 
 ---
 
