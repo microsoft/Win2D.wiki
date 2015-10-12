@@ -3,33 +3,23 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Crash on Resume in VirtualControlExample (github #163)
-* Crash when 3D transform is behind camera (github #164)
-* DrawingSession needs to account for unit mode when calculating offset to apply to surface image sources (GitHub# 160)
-* Example Gallery font selection demo should sort the list
 * Draw to Windows.UI.Composition image visuals
-* Calling Close on an already-closed command list appears to put D2D into a permenant error state, breaking our swallow-the-error behavior
-* Expose ID2D1DeviceContext::SetTextRenderingParams, particularly for text outline mode
-* Ensure CanvasTextFormat exposes optical alignment and other IDWriteTextFormat1 functionality
-* Expose DWrite built-in ellipsis trimming sign
-* Expose general (non-ellipsis) DWrite trimming signs
-* Should the text trimming sign have a better default than nothing? (github #100)
+* High performance 2D sprites
+* Support spritesheets (sample code?)
+* High level design for the lower layers of DWrite exposure
+* Expose a way to enumerate fonts and get their metrics
+* DrawGlyphRun and custom text renderers
 * Shawn's new CanvasEffect_InteropChangesInput_IsBidirectional test doesn't work if using command lists instead of rendertargets as inputs
-* Custom image effects - with 1:1 input/output mapping
 * Custom image effects - with arbitrary input/output mapping
-* Custom image effects - constant getters and reflection
+* PixelShaderEffect should check feature level and give a good error if shader creation fails
+* Control PixelShaderEffect source filtering mode
 
 ##### Richer text support:
+* Add custom inline objects (not just brushes)
+* Expose general (non-ellipsis) DWrite trimming signs
 * Expose text layout GetLineMetrics and GetClusterMetrics
-* Expose a way to enumerate fonts and associate them with text formats
-* There's a way to get a moral equivalent of DWRITE_FONT_METRICS
 * Sample or documentation showing how to calculate the default line spacing (github #111)
-* DrawGlyphRun and custom text renderers
 * CanvasTextFormat doesn't correctly handle UTF-32 trimming delimiters
-
-##### Support Windows.UI.Composition:
-* Draw to Windows.UI.Composition swapchains
-* Higher level controls (eg. game loop) to simplify using Win2D + composition?
 
 ##### API completeness:
 * Expose ID2D1RenderTarget::Flush and ID2D1Device2::FlushDeviceContexts
@@ -51,10 +41,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Project ColorManagementEffect
 * Support saving CanvasBitmap with pixel formats other than 32bppPBGRA to disk
 
-##### Sprites:
-* High performance 2D sprites
-* Support spritesheets (sample code?)
-
 ##### Controls:
 * Validate virtual image source multithreaded rendering design
 * CanvasAnimatedControl.Size should be synchronized with the update/draw loop
@@ -63,8 +49,8 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * XAML Loaded vs. Unloaded events aren't reliably sequenced
 
 ##### Repay debts:
-* Synchronization when drying ink to swapchain
 * Remove workaround for intellisense xml (devdiv:1200085)
+* Synchronization when drying ink to swapchain
 * Switch docs to have UAP as primary focus
 
 ##### Developer conveniences:
@@ -77,6 +63,8 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Consider adding CanvasStrokeStyle.Hairline (static property to create a hairline stroke style)
 
 ##### Docs & samples:
+* Example Gallery keyboard input demo leaks on Phone
+* Example Gallery Control Transforms demo leaks
 * Demo for deep zooming with CanvasVirtualControl and ScrollViewer
 * Doc describing potential sampling issues when drawing abutting rects?
 * Video demo in ExampleGallery crashes if device doesn't have internet connection
@@ -100,7 +88,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Add typography options
 * Expose PANOSE properties
 * Make it possible to do word art
-* Add custom inline objects (not just brushes)
 * Expose a way to get custom layouts
 * Add a way to retrieve text analysis results, outside of custom layout
 * You can query a text layout for whether a particular range uses a font fallback
