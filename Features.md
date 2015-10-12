@@ -29,6 +29,7 @@ The main things we have implemented in Win2D so far are:
 - Color adjustments (brightness, contrast, exposure, highlights & shadows, etc.)
 - Filters (convolve, edge detection, emboss, sharpen)
 - Lighting
+- Custom pixel shaders
 - And many more...
 
 ##### Text
