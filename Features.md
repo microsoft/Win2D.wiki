@@ -36,6 +36,8 @@ The main things we have implemented in Win2D so far are:
 - Fully internationalized Unicode text rendering
 - Text layouts can be drawn, measured, or hit-tested against
 - Convert text outlines to geometry
+- Enumerate fonts and query their metrics
+- Draw or manipulate individual glyph runs
 
 ##### UI integration
 - XAML CanvasControl make it easy to get up and running
