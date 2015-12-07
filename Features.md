@@ -12,6 +12,8 @@ The main things we have implemented in Win2D so far are:
 - Load, save, and draw bitmap images
 - Render to texture
 - Use bitmaps as opacity masks
+- Sprite batch API for efficiently drawing large numbers of bitmaps
+- Load and draw virtual bitmaps, which can be larger than the maximum GPU texture size and are automatically split into tiles
 
 ##### Vector graphics
 - Draw primitive shapes (lines, rectangles, circles, etc.) or arbitrarily complex geometry
@@ -44,7 +46,8 @@ The main things we have implemented in Win2D so far are:
 - Can also create advanced things like owner-draw XAML controls
 - XAML CanvasAnimatedControl provides Update/Draw game loop programming model
 - XAML CanvasVirtualControl for drawing to very large virtualized surfaces
-- For those who prefer to bypass XAML, can also draw directly to a CoreWindow
+- Draw onto Windows.UI.Composition drawing surfaces and swapchains
+- Can also draw directly to a CoreWindow
 - Printing
 
 ---
