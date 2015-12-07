@@ -3,25 +3,23 @@ To help you understand where Win2D is heading, this backlog lists the work we pl
 If you have feedback on the contents or ordering of this backlog, please create an [issue](https://github.com/Microsoft/Win2D/issues/new) using the "backlog suggestion" label.
 
 ##### Current sprint (actively being worked on as you read this):
-* Support ID2D1ImageSource for loading and drawing greater-than-max-texture-size images
-* Profile flip/rotate bitmap loading and caching - which order of these performs best?
-* Support IWICImageEncoder for saving out greater-than-max-texture-size images
-* Mandlebrot and Virtual Control examples leak on TH2 (not TH1)
-* Get maxBidiReorderingDepth and widthIncludingTrailingWhitespace metrics off a text layout
-* Expose PANOSE properties
-* Add typography options
 * Add a way to retrieve text analysis results
-* Expose effect configuration properties (D2D1_PROPERTY_CACHED, D2D1_PROPERTY_PRECISION)
-* Expose effect dirty rect tracking (GetEffectInvalidRectangles, GetEffectRequiredInputRectangles, InvalidateEffectInputRectangle)
-
-##### API completeness:
+* You can query a text layout for whether a particular range uses a font fallback
+* Create a CanvasFontSet from a URI
+* TryFindFontFace only works with fonts created from the same collection on Win8.1
+* Support IWICImageEncoder for saving out greater-than-max-texture-size images
+* ICanvasImage.Bounds is documented to report the bounds in DIPS, but it looks like this depends on the value of the Units property.  The docs or implementation need updating.
+* Support DXT block compressed data in Win2D
+* Support saving CanvasBitmap with pixel formats other than 32bppPBGRA to disk
+* CanvasBitmap.SaveAsync reinterprets images as BGRA32 (rather than converting or failing)
 * Expose Device.ClearResources
 * Expose Device.MaximumTextureMemory
 * Expose Device.RenderingPriority
-* Read bitmap contents without memory allocation (GetPixelBytes overload that takes an IBuffer)
 * CanvasBitmap.CopyPixelsFromBitmap should support copying between bitmaps of different devices
-* Support DXT block compressed data in Win2D
-* Support saving CanvasBitmap with pixel formats other than 32bppPBGRA to disk
+* Read bitmap contents without memory allocation (GetPixelBytes overload that takes an IBuffer)
+* Strong name on Microsoft.Graphics.Canvas.Numerics.dll (github #188)
+
+##### API completeness:
 * Project LookupTable3DEffect
 * Project ColorManagementEffect
 * Project HistogramEffect (special case as it doesn't produce a regular image output)
@@ -48,9 +46,6 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Consider adding CanvasStrokeStyle.Hairline (static property to create a hairline stroke style)
 
 ##### Docs & samples:
-* DPI Example should have CanvasVirtualControl in it
-* Video demo in ExampleGallery crashes if device doesn't have internet connection
-* Camera effects demo layout needs to be tweak for wide screens (the bottom of the image is cropped otherwise)
 * ExampleGallery maybe should use BackRequestedEventArgs (rather than the phone-specific hardware back button)
 * Scrub interop docs to ensure mention of Win10 types with interop
 * Doc for TargetElapsedTime leaves you asking what units it's in
@@ -67,14 +62,12 @@ If you have feedback on the contents or ordering of this backlog, please create 
 * Investigate performance glitch when changing Example Gallery custom fonts to draw everything as a single text layout
 
 ##### Text completeness:
-* You can query a text layout for whether a particular range uses a font fallback
+* Expose glyph design metrics (converted to em space)
 * Enable font streaming
 * Expose font file accessors
-* Expose text operations in design space
 * Expose pair kerning options
 
 ##### Boring engineering infrastructure tasks:
-* Strong name on Microsoft.Graphics.Canvas.Numerics.dll (github #188)
 * Try running Example Gallery (and test.external?) with the D2D debug layer enabled
 * Get consistent about threading/marshaling_behavior metadata on our runtimeclasses
 * Verify that our GetResults methods won't return failures that should actually be reported via the completion handler
