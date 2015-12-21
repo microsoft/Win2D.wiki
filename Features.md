@@ -13,7 +13,8 @@ The main things we have implemented in Win2D so far are:
 - Render to texture
 - Use bitmaps as opacity masks
 - Sprite batch API for efficiently drawing large numbers of bitmaps
-- Load and draw virtual bitmaps, which can be larger than the maximum GPU texture size and are automatically split into tiles
+- Use block compressed bitmap formats to save memory
+- Load, save, and draw virtual bitmaps, which can be larger than the maximum GPU texture size and are automatically split into tiles
 
 ##### Vector graphics
 - Draw primitive shapes (lines, rectangles, circles, etc.) or arbitrarily complex geometry
@@ -39,7 +40,7 @@ The main things we have implemented in Win2D so far are:
 - Text layouts can be drawn, measured, or hit-tested against
 - Convert text outlines to geometry
 - Enumerate fonts and query their metrics
-- Draw or manipulate individual glyph runs
+- Draw or manipulate individual glyph runs to create custom text layouts
 
 ##### UI integration
 - XAML CanvasControl make it easy to get up and running
