@@ -1,5 +1,3 @@
-The main things we have implemented in Win2D so far are:
-
 ##### Easy-to-use Windows Runtime API
 - Available from .NET and C++
 - Supports Windows 10, Windows 8.1, and Windows Phone 8.1
@@ -50,7 +48,3 @@ The main things we have implemented in Win2D so far are:
 - Draw onto Windows.UI.Composition drawing surfaces and swapchains
 - Can also draw directly to a CoreWindow
 - Printing
-
----
-
-Check out the [product backlog](Backlog) to see what we plan to work on next.
