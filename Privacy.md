@@ -1,0 +1,1 @@
+The Win2D Gallery sample application does not collect, store, or transmit any personal information.
